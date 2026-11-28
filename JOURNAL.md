@@ -59,3 +59,11 @@ Marian expanded the bidirectional matching view (`#coincidencias`) in `index.htm
 Alongside the primary editable employer vacancy, the matching section now evaluates two additional fictional roles (`Ingeniería Mecánica Junior` and `Diseño de Producto Industrial`) against the candidate's selected skills and preferred work modality, displaying each role's mutual compatibility score using the geometric mean ($\sqrt{\text{Employer fit} \times \text{Candidate fit}}$) and matched skill breakdown.
 
 Verified clean grid rendering with existing `.cards` styles, valid JavaScript syntax, and consistent Spanish UI labeling across all views.
+
+## November 28, 2026 — English classroom demo redesign
+
+Katia specified a deeper, English-language prototype with a company directory, multiple fictional candidates and employers, connected application and review workflows, and documented CV screening decisions. The provided rubric confirmed the need to identify actual AI use and explain the ethical reasoning and startup model.
+
+Codex built the redesign on a separate branch, retaining the prior prototype in repository history and crediting Marian's earlier matching and audit work above. The demo separates private CV review from fictional employer discovery. It adds an optional on-device AI vacancy review and keeps matching and the basic audit deterministic. The classroom guide documents the AI prompt, limitations, ethics rationale, and remaining team-supplied evidence.
+
+**Verification.** Chrome checks passed for job filtering, the company directory, applicant approval, application submission, employer status changes, four wording flags, withdrawal, mobile layout, and local reads of synthetic TXT, PDF, and DOCX fixtures. Six engine assertions covered the two fit scores, identity-field invariance, a modality mismatch, missing job requirements, wording flags, and skill extraction. Live Gemini Nano inference requires a compatible device and was not verified in this session.
