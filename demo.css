@@ -51,3 +51,73 @@ nav a{font-size:.93rem;font-weight:620}nav a:hover,nav a[aria-current]{backgroun
 @media(max-width:790px){.layout:has(#results),.hero,.directory-intro{grid-template-columns:1fr}.hero{gap:1.15rem}.hero h1{max-width:14ch}.hero-media{height:230px;min-height:0}.directory-intro img{max-height:190px;min-height:0}}
 @media(max-width:550px){.company-grid{grid-template-columns:1fr}.hero h1{font-size:2.65rem}.hero-media{height:185px}.company-banner{padding:1.1rem}.role-heading{align-items:flex-start}.role-heading .company-mark{margin-top:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero::before{animation:none}.card{transition:none}.job-card:hover,.company-card:hover{transform:none}}
+
+
+/* CandidAIte presentation brand palette and typography. */
+@font-face {
+  font-family: Montserrat;
+  src: url("./montserrat-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  --brand-blue: #184683;
+  --brand-sky: #3e9bd2;
+  --brand-ivory: #f8fbf8;
+  --brand-ink: #0d162a;
+  --navy: var(--brand-ink);
+  --blue: var(--brand-blue);
+  --line: #cbdce8;
+  --muted: #435970;
+  --paper: #fff;
+  color: var(--brand-ink);
+  background: var(--brand-ivory);
+}
+body { background: radial-gradient(ellipse at 92% 10%, #dceef7 0%, transparent 48%), var(--brand-ivory); }
+header { background: var(--brand-ivory); border-color: var(--line); }
+.brand, h1, h2, h3 { font-family: Montserrat, Gotham, system-ui, sans-serif; }
+.brand { color: var(--brand-ink); letter-spacing: -.045em; font-weight: 800; }
+.brand span { color: var(--brand-sky); }
+nav a:hover, nav a[aria-current], .demo, .tag { color: var(--brand-blue); background: #e4f1f8; }
+.card { border-color: var(--line); box-shadow: 0 8px 26px #18468310; }
+.button:hover, button:not(:disabled):hover { background: #123766; }
+.hero {
+  background: var(--brand-blue);
+  box-shadow: 0 18px 44px #18468329;
+  border: 1px solid #4075a3;
+}
+.hero::before {
+  background:
+    radial-gradient(ellipse at 83% 10%, #e4f3f8 0%, transparent 39%),
+    radial-gradient(ellipse at 74% 77%, var(--brand-sky) 0%, transparent 49%),
+    linear-gradient(129deg, var(--brand-ink) 4%, var(--brand-blue) 50%, #217daf 90%);
+}
+.hero-content::before {
+  content: "";
+  display: block;
+  width: min(100%, 25rem);
+  margin-bottom: 1.1rem;
+  border-top: 1px solid #f8fbf88c;
+}
+.hero .hero-kicker { color: #e5f4ff; font-family: Montserrat, Gotham, system-ui, sans-serif; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+.hero h1 { letter-spacing: -.06em; }
+.hero h1 em { color: #c8edff; }
+.hero p { color: #f0f8fc; }
+.hero-media { border-color: #d0e1f0; }
+.hero-guide { background: var(--brand-ink); }
+.hero .actions .button:last-child { color: white; background: var(--brand-blue); border-color: #aacfe3; }
+.directory-intro { background: linear-gradient(125deg,#f0f7fa,#cbe7f6); border: 1px solid var(--line); }
+.company-banner { border-color: var(--line); }
+footer strong { font-family: Montserrat, Gotham, system-ui, sans-serif; }
+
+@media (max-width: 790px) {
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, #0d162a66, #0d162a38 55%, transparent 92%);
+  }
+}
