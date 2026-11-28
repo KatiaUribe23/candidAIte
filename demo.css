@@ -542,3 +542,11 @@ main > .company-banner.banner-field {--page-hue:#df887e}
 
 /* Styled buttons must still honor the tour's hidden state. */
 #tourPanel [hidden], #tourLaunch[hidden] { display: none; }
+
+
+/* Keep the open guide above the tour and expose the active local engine. */
+.guide-widget:has(#guidePanel:not([hidden])) {z-index:9}
+#guidePanel[hidden],#enableGuideAI[hidden] {display:none}
+.guide-engine {display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.45rem .65rem;background:#ecf5fa;color:#2d4c67;font-size:.78rem}
+#enableGuideAI {font-size:.74rem;padding:.25rem .4rem;flex:none}
+@media(max-height:540px){#guideConversation{max-height:23dvh}.guide-panel{max-height:calc(100dvh - 4rem);overflow:auto}}
