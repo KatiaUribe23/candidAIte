@@ -113,3 +113,9 @@ Chrome verified flyer layout on desktop and mobile, anonymous community creation
 Katia reported difficulty finding the flyers and asked for more visual variety. Codex placed a featured flyer and a direct feed link on the landing page. Six layouts now vary typography, aspect ratio, visual hierarchy, and imagery. The site uses versioned asset URLs for the new release.
 
 Chrome checked the featured flyer, six distinct styles, mobile feed sizing, and the community creation and discussion workflow.
+
+## November 28, 2026 — Original hero artwork and landing search
+
+Katia shared visual references and asked for a more elaborate image. Codex generated original glass-ribbon artwork in the CandidAIte palette, optimized it as WebP, and built a responsive hero around it. The landing search and suggested skills now filter the opportunity board. The featured flyer remains on the landing page in its own section.
+
+Chrome verified that the artwork loads, the two search entry points filter the catalog, the flyer remains reachable, and the desktop and mobile application and community workflows continue to work.

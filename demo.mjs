@@ -102,10 +102,25 @@ function refreshOpportunities(focusAction,focusValue) {
   document.querySelectorAll('[data-action="kind"]').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.value===opportunityFilters.kind)));
   if (focusAction) [...main.querySelectorAll('[data-action="'+focusAction+'"]')].find(control=>control.dataset.value===focusValue)?.focus();
 }
+function searchFromHero(term) {
+  opportunityFilters.search=term;
+  opportunityFilters.mode='All';
+  opportunityFilters.kind='All';
+  document.querySelector('#search').value=term;
+  document.querySelector('#heroSearch').value=term;
+  document.querySelector('#modeFilter').value='All';
+  refreshOpportunities();
+  document.querySelector('#opportunitySearch').scrollIntoView({block:'start'});
+  document.querySelector('#search').focus({preventScroll:true});
+}
 function explore() {
   const {matches,preview}=opportunityPanels();
   const featured=allJobs[0];
-  return '<section class="hero opportunity-hero"><div class="hero-content"><p class="hero-kicker">Beyond bias. Towards talent.</p><h1>Find work that <em>fits both sides.</em></h1><p>Explore job offers and project briefs from fictional teams. Find work by the skills you can show.</p><div class="actions"><a class="button secondary" href="#opportunitySearch">Explore opportunities</a>'+link('See all flyers','community')+'</div></div><div class="hero-media featured-flyer">'+socialFlyer({...featured,kind:typeOf(featured),organization:true})+'<a class="featured-flyer-link" href="#job/'+safe(featured.id)+'">View featured job <span>· '+safe(featured.title)+'</span></a></div></section>'+
+  return '<section class="hero opportunity-hero visual-hero"><div class="hero-content"><p class="hero-kicker">Beyond bias. Towards talent.</p><h1>Find work that <em>fits both sides.</em></h1><p>Discover jobs and projects through the skills you can show and the way you want to work.</p>'+
+    '<form id="heroSearchForm" class="hero-search"><label for="heroSearch">Search jobs and projects</label><div><input id="heroSearch" type="search" placeholder="Try a skill, role, or company" value="'+safe(opportunityFilters.search)+'"><button>Search</button></div></form>'+
+    '<div class="hero-topics" aria-label="Examples to search">'+['Prototyping','Python','Accessibility'].map(skill=>button(skill,'hero-topic',skill)).join('')+'</div></div></section>'+
+  '<section class="home-spotlight"><div><h2>Discover opportunities in the community</h2><p>Explore illustrated posts from fictional companies and anonymous calls for collaborators.</p><div class="actions">'+link('See all flyers','community')+link('Company directory','companies')+'</div></div><div class="hero-media featured-flyer">'+socialFlyer({...featured,kind:typeOf(featured),organization:true})+'<a class="featured-flyer-link" href="#job/'+safe(featured.id)+'">View featured job <span>· '+safe(featured.title)+'</span></a></div></section>'+
+
   '<section class="discovery" id="opportunitySearch" tabindex="-1"><div class="discovery-heading"><div><h2>Opportunity feed</h2><p>Job offers describe an employment role. Fixed-term projects specify a timeline and deliverable.</p></div><span class="demo">'+companies.length+' demo companies</span></div><div class="discovery-controls"><div class="feed-switch" aria-label="Opportunity type">'+['All','Job offer','Project','Saved'].map(kind=>button({All:'All opportunities','Job offer':'Jobs',Project:'Projects',Saved:'Saved'}[kind],'kind',kind,'aria-pressed="'+(kind===opportunityFilters.kind)+'"')).join('')+'</div><div class="feed-filters"><div><label for="search">Search by title, skill or company</label><input id="search" type="search" placeholder="Search opportunities" value="'+safe(opportunityFilters.search)+'"></div><div><label for="modeFilter">Work modality</label><select id="modeFilter">'+options(['All',...modes],opportunityFilters.mode)+'</select></div></div></div>'+
   '<div class="feed-layout"><section class="feed-results"><h3 id="jobCount" aria-live="polite">'+matches.length+' '+(opportunityFilters.kind==='All'?'open opportunities':'results')+'</h3><div id="results">'+(matches.map(opportunityPost).join('')||'<p class="result-empty">No postings match those filters.</p>')+'</div></section><section class="opportunity-preview" id="opportunityPreview" tabindex="-1" aria-label="Selected opportunity">'+opportunityPreview(preview)+'</section></div></section>';
 }
@@ -390,7 +405,7 @@ main.addEventListener('input',event=>{
   if(event.target.id==='communitySearch'||event.target.id==='communitySort'){
     communityFilters[event.target.id==='communitySearch'?'search':'sort']=event.target.value;return refreshCommunity();
   }
-  if(event.target.id==='search') opportunityFilters.search=event.target.value;
+  if(event.target.id==='search'){opportunityFilters.search=event.target.value;document.querySelector('#heroSearch').value=event.target.value;}
   else if(event.target.id==='modeFilter') opportunityFilters.mode=event.target.value;
   else return;
   refreshOpportunities();
@@ -441,6 +456,7 @@ main.addEventListener('change',async event=>{
 main.addEventListener('submit',event=>{
   event.preventDefault();
   const field=id=>document.querySelector('#'+id).value;
+  if(event.target.id==='heroSearchForm')return searchFromHero(field('heroSearch').trim());
   if(event.target.id==='profileForm'){
     draft={skills:skillsOf(field('skills')),evidence:field('evidence').trim(),mode:field('preferred'),minimum:Number(field('minimum'))};
     if(selected){
@@ -482,6 +498,7 @@ main.addEventListener('click',event=>{
   const control=event.target.closest('button[data-action]');
   if(!control)return;
   const {action,value}=control.dataset;
+  if(action==='hero-topic')return searchFromHero(value);
   if(action==='open-composer'){
     document.querySelector('.community-composer').open=true;
     document.querySelector('#communityKind').value=value;
