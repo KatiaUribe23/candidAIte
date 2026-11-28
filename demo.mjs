@@ -1,3 +1,4 @@
+import {companyNews,createSocialState,startGuide} from './social-extras.mjs';
 import {companies,jobs,projects,roleDetails,profiles,vocabulary,match,audit,extractSkills,normalize,learnedReview} from './demo-data.mjs';
 const main = document.querySelector('main');
 const notice = document.querySelector('#status');
@@ -136,7 +137,7 @@ const peerPosts = [
 ];
 const communityFilters = {kind:'All', search:'', sort:'Recent'};
 const interested = new Map();
-const appreciations = new Map();
+const social = createSocialState();
 const groupMembers = new Map();
 const groupMessages = new Map([
   ['peer-2',[{author:'Peer 218',text:'Bring one keyboard-navigation issue you have seen. We will compare fixes and document the trade-offs.'}]],
@@ -192,10 +193,18 @@ function groupPage(id) {
     '</section></section><aside class="card stack"><h2>About this community</h2><p>Hosted by '+safe(group.author)+'</p><p>'+safe(group.commitment||'Schedule to be decided')+'</p>'+tags(group.skills)+'<p>'+members.size+' '+(members.size===1?'member':'members')+' in this session</p>'+
     button(alias?'Leave community':'Join community','membership',id,'aria-pressed="'+Boolean(alias)+'"')+'</aside></div>';
 }
+function feedComments(id) {
+  if(!social.openThreads.has(id))return '';
+  const comments=social.thread(id);
+  return '<section class="feed-thread" aria-label="Post comments">'+
+    (comments.length?comments.map(comment=>'<article class="group-message"><strong>'+safe(comment.author)+'</strong><p>'+safe(comment.text)+'</p></article>').join(''):'<p>No comments yet.</p>')+
+    '<form class="feed-comment-form" data-post="'+safe(id)+'"><label for="comment-'+safe(id)+'">Comment anonymously</label><div><input id="comment-'+safe(id)+'" name="comment" maxlength="350" required placeholder="Write a fictional comment"><button>Post</button></div></form></section>';
+}
 function communityCards() {
   const profile=selected&&approved[selected.id];
   const organizationPosts=allJobs.map(job=>({...job,kind:typeOf(job),organization:true}));
-  const mixed=[...peerPosts.filter(post=>!flyerHeadlines[post.id]),...organizationPosts.slice(0,1),...peerPosts.filter(post=>flyerHeadlines[post.id]),...organizationPosts.slice(1)];
+  const news=companyNews.map(post=>({...post,kind:'News',organization:true}));
+  const mixed=[...peerPosts.filter(post=>!flyerHeadlines[post.id]),...organizationPosts.slice(0,1),...news.slice(0,1),...peerPosts.filter(post=>flyerHeadlines[post.id]),...organizationPosts.slice(1),...news.slice(1)];
   const items=mixed.filter(post=>
     (communityFilters.kind==='All'||(communityFilters.kind==='Saved'?savedOpportunities.has(post.id):post.kind===communityFilters.kind))&&
     normalize([post.title,post.description,post.skills.join(' '),post.author||companyFor(post.company).name].join(' ')).includes(normalize(communityFilters.search)));
@@ -203,24 +212,28 @@ function communityCards() {
   return items.map(post=>{
     const company=post.organization?companyFor(post.company):null;
     const fit=communityFit(post,profile);
-    const type=post.kind==='Community'?'<span class="post-kind community-kind">Community</span>':post.kind==='Project'?'<span class="post-kind project-kind">Project call</span>':'<span class="post-kind job-kind">Job offer</span>';
-    const appreciated=appreciations.get(participantKey())?.has(post.id)||false;
+    const newsPost=post.kind==='News';
+    const type=newsPost?'<span class="post-kind news-kind">Company news</span>':post.kind==='Community'?'<span class="post-kind community-kind">Community</span>':post.kind==='Project'?'<span class="post-kind project-kind">Project call</span>':'<span class="post-kind job-kind">Job offer</span>';
+    const liked=social.liked(post.id,participantKey()), count=social.likeCount(post.id), comments=social.thread(post.id).length;
+    const threadOpen=social.openThreads.has(post.id);
     const identity=company?companyMark(company):'<span class="community-avatar" aria-hidden="true">'+safe(post.author.split(' ').at(-1))+'</span>';
     return '<article class="card community-post"><div class="post-company">'+identity+'<div><strong>'+safe(company?.name||post.author)+'</strong><span>'+safe(company?'Fictional company':'Anonymous participant')+'</span></div>'+type+'</div>'+
-      '<div class="social-post-copy"><h2>'+safe(post.title)+'</h2><p>'+safe(post.description)+'</p></div>'+socialFlyer(post)+'<div class="social-meta">'+tags(post.skills)+(post.commitment?'<p class="community-commitment">'+safe(post.commitment)+'</p>':'')+
+      '<div class="social-post-copy"><h2>'+safe(post.title)+'</h2><p>'+safe(post.description)+'</p></div>'+(newsPost?'<div class="news-visual"><span>Company update</span><strong>'+safe(company.name)+'</strong></div>':socialFlyer(post))+'<div class="social-meta">'+tags(post.skills)+(post.commitment?'<p class="community-commitment">'+safe(post.commitment)+'</p>':'')+
       (fit===null?'':'<div class="community-fit">'+fitBar('Skill overlap',fit)+'</div>')+
-      '</div><div class="actions social-actions">'+(company?link('Open opportunity','job/'+post.id):post.kind==='Community'?link('Open community','group/'+post.id):button(hasInterest(post.id)?'Withdraw interest':'I’m interested','peer-interest',post.id,'class="secondary" aria-pressed="'+Boolean(hasInterest(post.id))+'"'))+button(appreciated?'Appreciated':'Appreciate','appreciate',post.id,'class="quiet" aria-pressed="'+appreciated+'"')+
-      button(savedOpportunities.has(post.id)?'Saved':'Save','community-save',post.id,'class="quiet" aria-label="'+(savedOpportunities.has(post.id)?'Unsave ':'Save ')+safe(post.title)+'"')+'</div></article>';
+      (newsPost?'<details class="news-detail"><summary>Read the update</summary><p>'+safe(post.update)+'</p></details>':'')+
+      '</div><div class="social-counts"><span>'+count+' '+(count===1?'like':'likes')+'</span><span>'+comments+' '+(comments===1?'comment':'comments')+'</span></div><div class="actions social-actions">'+(newsPost?link('Company profile','company/'+post.company):company?link('Open opportunity','job/'+post.id):post.kind==='Community'?link('Open community','group/'+post.id):button(hasInterest(post.id)?'Withdraw interest':'I’m interested','peer-interest',post.id,'class="secondary" aria-pressed="'+Boolean(hasInterest(post.id))+'"'))+button(liked?'Liked':'Like','like-post',post.id,'class="quiet" aria-pressed="'+liked+'"')+
+      button(threadOpen?'Hide comments':'Comment','toggle-comments',post.id,'class="quiet" aria-expanded="'+threadOpen+'"')+
+      button(savedOpportunities.has(post.id)?'Saved':'Save','community-save',post.id,'class="quiet" aria-label="'+(savedOpportunities.has(post.id)?'Unsave ':'Save ')+safe(post.title)+'"')+'</div>'+feedComments(post.id)+'</article>';
   }).join('')||'<p class="card">No posts match these filters.</p>';
 }
 function communityPage() {
   const profile=selected&&approved[selected.id];
-  return '<div class="community-header">'+heading('Community feed','Find collaborators, employment, and skill-based communities. Post a call as an anonymous participant.')+'</div>'+
-    '<div class="community-layout"><section class="stack"><div class="community-quick actions">'+button('Create a community','open-composer','Community')+button('Post a project call','open-composer','Project','class="secondary"')+'</div><details class="card community-composer"><summary>Create an anonymous call</summary><form id="communityForm"><p>Use fictional information and leave out names, contact details, schools, and identifying links. This demo keeps posts in the current tab.</p><div class="field-grid"><div><label for="communityKind">Post type</label><select id="communityKind"><option>Project</option><option>Community</option></select></div><div><label for="communityCommitment">Time commitment</label><input id="communityCommitment" maxlength="90" placeholder="e.g. 4 weeks · 2 hours/week"></div></div><label for="communityTitle">Title</label><input id="communityTitle" required maxlength="100"><label for="communityDescription">Call for collaborators</label><textarea id="communityDescription" required maxlength="650"></textarea><label for="communitySkills">Skills, separated by commas</label><input id="communitySkills" required maxlength="250"><div class="actions"><button>Publish anonymously</button></div></form></details>'+
-    '<div class="card community-controls"><div class="feed-switch" aria-label="Post type">'+[['All','All posts'],['Job offer','Jobs'],['Project','Projects'],['Community','Communities'],['Saved','Saved']].map(([kind,label])=>button(label,'community-kind',kind,'aria-pressed="'+(kind===communityFilters.kind)+'"')).join('')+'</div><div class="field-grid"><div><label for="communitySearch">Search by skill or topic</label><input id="communitySearch" type="search" value="'+safe(communityFilters.search)+'"></div><div><label for="communitySort">Sort posts</label><select id="communitySort"><option value="Recent"'+(communityFilters.sort==='Recent'?' selected':'')+'>Feed order</option><option value="Fit"'+(communityFilters.sort==='Fit'?' selected':'')+(profile?'':' disabled')+'>Best skill overlap</option></select></div></div></div>'+
+  return '<div class="community-header social-masthead"><div>'+heading('Community feed','Follow fictional companies, discover work and find people to build with.')+'</div><div class="masthead-actions">'+button('Create a community','open-composer','Community')+button('Post a project call','open-composer','Project','class="secondary"')+'</div></div>'+
+    '<div class="community-layout social-layout"><aside class="stack community-rail" aria-label="Community shortcuts"><section class="card rail-panel"><h2>Discover</h2><a href="#jobs">Opportunity board</a><a href="#companies">Company directory</a><a href="#journey">Employee journey</a></section><section class="card rail-panel"><h2>Your feed</h2>'+button('Browse company updates','community-kind','News','class="secondary"')+button('View saved posts','community-kind','Saved','class="secondary"')+'</section></aside><section class="stack social-stream"><details class="card community-composer"><summary>Create an anonymous call</summary><form id="communityForm"><p>Use fictional information and leave out names, contact details, schools, and identifying links. This demo keeps posts in the current tab.</p><div class="field-grid"><div><label for="communityKind">Post type</label><select id="communityKind"><option>Project</option><option>Community</option></select></div><div><label for="communityCommitment">Time commitment</label><input id="communityCommitment" maxlength="90" placeholder="e.g. 4 weeks · 2 hours/week"></div></div><label for="communityTitle">Title</label><input id="communityTitle" required maxlength="100"><label for="communityDescription">Call for collaborators</label><textarea id="communityDescription" required maxlength="650"></textarea><label for="communitySkills">Skills, separated by commas</label><input id="communitySkills" required maxlength="250"><div class="actions"><button>Publish anonymously</button></div></form></details>'+
+    '<div class="card community-controls"><div class="feed-switch" aria-label="Post type">'+[['All','All posts'],['Job offer','Jobs'],['Project','Projects'],['Community','Communities'],['News','Company news'],['Saved','Saved']].map(([kind,label])=>button(label,'community-kind',kind,'aria-pressed="'+(kind===communityFilters.kind)+'"')).join('')+'</div><div class="field-grid"><div><label for="communitySearch">Search by skill or topic</label><input id="communitySearch" type="search" value="'+safe(communityFilters.search)+'"></div><div><label for="communitySort">Sort posts</label><select id="communitySort"><option value="Recent"'+(communityFilters.sort==='Recent'?' selected':'')+'>Feed order</option><option value="Fit"'+(communityFilters.sort==='Fit'?' selected':'')+(profile?'':' disabled')+'>Best skill overlap</option></select></div></div></div>'+
     '<div id="communityPosts" class="stack">'+communityCards()+'</div></section><aside class="stack community-aside"><section class="card"><h2>Skills-first discovery</h2>'+
     (profile?'<p>Your approved skills are used to explain overlap with each post.</p>'+tags(profile.skills):'<p>Approve a fictional profile to see skill overlap and sort by fit.</p>'+link('Open candidate desk','candidate'))+'</section>'+
-    '<section class="card"><h2>Explore the catalog</h2><p>Open a vacancy for two-way fit, compensation and application details.</p>'+link('Browse opportunities','jobs')+'</section></aside></div>';
+    '<section class="card news-rail"><h2>Company updates</h2>'+companyNews.map(post=>'<div class="rail-story">'+companyMark(companyFor(post.company))+'<p><strong>'+safe(post.title)+'</strong><br><span>'+safe(companyFor(post.company).name)+'</span></p></div>').join('')+button('Show all updates','community-kind','News','class="secondary"')+'</section></aside></div>';
 }
 function refreshCommunity(action,value) {
   document.querySelector('#communityPosts').innerHTML=communityCards();
@@ -466,6 +479,14 @@ main.addEventListener('submit',event=>{
     workPreferences.set(preferenceKey(),{interest:field('interest').trim(),availability:field('availability'),hours:field('hours'),engagement:field('engagementPreference')});
     render();setStatus(selected?'Fictional profile approved.':'Private review saved in this tab.');
   }
+  if(event.target.matches('.feed-comment-form')){
+    const input=event.target.elements.comment, text=input.value.trim(), id=event.target.dataset.post;
+    if(!text)return;
+    const alias=selected?'Member '+String(101+profiles.findIndex(profile=>profile.id===selected.id)):'Guest';
+    social.postComment(id,alias,text);refreshCommunity();
+    document.getElementById('comment-'+id)?.focus();
+    return setStatus('Anonymous comment posted.');
+  }
   if(event.target.id==='groupMessage'){
     const id=event.target.dataset.group, alias=groupMembers.get(id)?.get(participantKey()), message=field('groupMessageText').trim();
     if(!alias||!message)return;
@@ -513,7 +534,12 @@ main.addEventListener('click',event=>{
     groupMembers.set(value,people);render();
     return setStatus(people.has(viewer)?'You joined the community.':'You left the community.');
   }
-  if(action==='appreciate'){toggleSocial(appreciations,value);return refreshCommunity(action,value);}
+  if(action==='like-post'){social.toggleLike(value,participantKey());return refreshCommunity(action,value);}
+  if(action==='toggle-comments'){
+    social.toggleThread(value);refreshCommunity(action,value);
+    if(social.openThreads.has(value))document.getElementById('comment-'+value)?.focus();
+    return;
+  }
   if(action==='community-kind'){communityFilters.kind=value;return refreshCommunity();}
   if(action==='community-save'){
     if(savedOpportunities.has(value))savedOpportunities.delete(value);else savedOpportunities.add(value);
@@ -582,3 +608,4 @@ window.addEventListener('hashchange',()=>{
   render();main.focus();window.scrollTo(0,0);
 });
 render();
+startGuide({getJobs:()=>allJobs,getPeers:()=>peerPosts,getProfile:()=>selected&&approved[selected.id]});
