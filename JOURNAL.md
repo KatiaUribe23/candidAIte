@@ -123,3 +123,9 @@ Chrome verified that the artwork loads, the two search entry points filter the c
 ## November 28, 2026 — Social feed, company news and catalog chat
 
 Katia requested a richer social feed and a wider layout based on the presentation’s gradients. Codex added likes with counts, alias-based comments, company news, and a rule-based catalog guide. The desktop feed includes discovery links, a wider post stream, and a news rail. The site background and community header use short gradient animations that respect reduced motion.
+
+## November 28, 2026 — Guided testing, demo players, and company branding
+
+Katia asked for a complete onboarding tour, automated employee and employer demos, a guide mascot, page banners, and clearer company identities. Codex added a skippable welcome and 15-stop tour, two seven-scene players with chapters and captions, an original animated mascot shared with the chat, and presentation-inspired animated banners. Orbit Works, Canopy Grid, Harbor Studio, and Fieldnote Health have distinct wordmarks, geometric logos, and colors across the directory, profiles, and flyers. The README links to all three demo entry points.
+
+Chrome verified the complete tour, playback and captions, the company identities, offer and roster scenes, chat, mobile layout, and reduced-motion behavior.
