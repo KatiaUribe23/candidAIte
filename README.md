@@ -26,6 +26,22 @@ The automated players use snapshots of the live interface. If reduced motion is 
 - **[Open Employer Desk](https://katiauribe23.github.io/candidAIte/#employer)** · Publish a detailed opportunity, audit wording, and review applications. [Open People Dashboard](https://katiauribe23.github.io/candidAIte/#people).
 - **[Open Employee Journey](https://katiauribe23.github.io/candidAIte/#journey)** · Open Employee Journey and choose **Try an active employee** to see onboarding. [Open Candidate Desk](https://katiauribe23.github.io/candidAIte/#candidate) to edit a fictional profile and its work preferences.
 
+## Download fictional CVs for testing
+
+[Download all five PDFs as a ZIP](https://katiauribe23.github.io/candidAIte/samples/cvs/CandidAIte-sample-CVs.zip). Each CV is a one-page, Harvard-style sample with selectable text. Names, institutions, and contact details are fictional.
+
+| Profile | Name | Example project | File |
+| --- | --- | --- | --- |
+| C-084 | Andrea Luna | Robotic Gripper Prototype | [Download PDF](https://katiauribe23.github.io/candidAIte/samples/cvs/c-084-andrea-luna.pdf) |
+| C-127 | Alex Rivera | Campus Energy Dashboard | [Download PDF](https://katiauribe23.github.io/candidAIte/samples/cvs/c-127-alex-rivera.pdf) |
+| C-042 | Sam Ellis | Accessible Scheduling Prototype | [Download PDF](https://katiauribe23.github.io/candidAIte/samples/cvs/c-042-sam-ellis.pdf) |
+| C-061 | Taylor Cruz | Open-source Greenhouse Controller | [Download PDF](https://katiauribe23.github.io/candidAIte/samples/cvs/c-061-taylor-cruz.pdf) |
+| C-109 | Riley Santos | Accessible Volunteer Signup | [Download PDF](https://katiauribe23.github.io/candidAIte/samples/cvs/c-109-riley-santos.pdf) |
+
+1. Open [Candidate Desk](https://katiauribe23.github.io/candidAIte/index.html?v=cv-preview&mode=testing#candidate) and upload a PDF under **Open a local file**.
+2. Check **Employer view preview**. The skills appear below four blurred placeholders for excluded fields. Edit the evidence field to see the preview update.
+3. To test employer comparison, choose the matching fictional persona and click **Approve demo profile**. The uploaded file stays in private review. Open [Employer Desk](https://katiauribe23.github.io/candidAIte/#employer) to compare the approved fictional profile.
+
 CandidAIte is a skills-first recruiting concept and classroom prototype. Browse an opportunity feed of fictional job offers and project briefs. Approve an anonymous fictional profile, apply, review the application from the employer side, and follow an accepted offer through onboarding.
 
 - [Release plan and workflow](docs/classroom-plan.md)

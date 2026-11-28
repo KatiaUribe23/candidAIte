@@ -1,3 +1,4 @@
+import {sampleCvs,employerProjection} from './cv-preview.mjs?v=1';
 import {companyNews,createSocialState,startGuide} from './social-extras.mjs?v=chat-agent';
 import {companies,jobs,projects,roleDetails,profiles,vocabulary,match,audit,extractSkills,normalize,learnedReview} from './demo-data.mjs';
 const main = document.querySelector('main');
@@ -323,15 +324,31 @@ function applicationInbox() {
     (messages.length?'<ul class="inbox-list">'+messages.map(item=>'<li class="'+(item.read?'read':'unread')+'"><a href="#job/'+safe(item.job)+'">'+safe(jobFor(item.job).title)+'</a><span>'+safe(item.message)+'</span>'+(item.read?'':'<strong>New</strong>')+'</li>').join('')+'</ul>':'<p>No notifications yet.</p>')+
     (unread?button('Mark all as read','read-alerts','','class="secondary"'):'')+'</section>';
 }
+function showEmployerPreview(profile, privatePreview, state='Draft') {
+  const approvedView=employerProjection(profile);
+  const fields=['Full name','Email and phone','School or institution','Address and personal links'];
+  return '<article class="cv-anonymous"><div class="cv-preview-heading"><strong>'+safe(approvedView.id||'Anonymous preview')+'</strong><span class="tag">'+safe(privatePreview?'Private simulation':state)+'</span></div>'+
+    '<div class="cv-redactions">'+fields.map(field=>'<div><span>'+field+'</span><span class="cv-mask" aria-hidden="true"></span><span class="cv-hidden-label">Hidden</span></div>').join('')+'</div>'+
+    '<h3>Visible skills</h3>'+(approvedView.skills.length?tags(approvedView.skills):'<p>No recognized skills yet.</p>')+
+    '<h3>Visible evidence</h3><p>'+safe(approvedView.evidence||'No evidence added. You can write a short job-relevant summary.')+'</p>'+
+    '<p class="muted detail">'+(privatePreview?'This is a local simulation. The uploaded CV and this preview stay in your browser.':'Only the approved ID, skills, and evidence appear in employer comparison. Review free text for other identifying details.')+'</p></article>';
+}
+function sampleCvLinks() {
+  return '<section class="card"><h2>Fictional CV samples</h2><p>Download a selectable-text PDF for each demo persona, then upload it above.</p><ul class="cv-downloads">'+sampleCvs.map(person=>'<li><a href="./samples/cvs/'+safe(person.slug)+'.pdf" download>'+safe(person.name)+' <span>PDF</span></a></li>').join('')+'</ul></section>';
+}
+function currentCandidateDraft() {
+  const field=id=>document.getElementById(id).value;
+  return {id:selected?.id,skills:skillsOf(field('skills')),evidence:field('evidence').trim(),mode:field('preferred'),minimum:Number(field('minimum'))};
+}
 function candidatePage() {
   const preferences=workPreferences.get(preferenceKey())||{};
   const draftIsPrivate=!selected;
   const copy=selected && approved[selected.id];
   const submitted=selected?applications.filter(item=>item.profile===selected.id):[];
   const recommendations=copy?[...allJobs].sort((a,b)=>(match(copy,b).mutual??-1)-(match(copy,a).mutual??-1)) : [];
-  return heading('Candidate desk','Prepare an anonymous profile, choose what is shared, and track demo applications.')+candidateLinks('candidate')+'<div class="layout"><aside class="stack"><section class="card"><h2>Fictional candidates</h2><label for="profile">Choose a demo persona</label><select id="profile">'+profiles.map(item=>'<option value="'+item.id+'"'+(selected?.id===item.id?' selected':'')+'>'+safe(item.label+' · '+item.path)+'</option>').join('')+'<option value="private"'+(draftIsPrivate?' selected':'')+'>Private CV workspace</option></select><div class="actions">'+button('Clear private CV','clear','', 'class="secondary"')+'</div></section><section class="card"><h2>Read a private CV</h2><p>PDF with selectable text, DOCX, or plain text. The file stays in this tab. Private CV data is excluded from the employer and application simulation.</p><label for="cv">Open a local file</label><input type="file" id="cv" accept=".pdf,.docx,.txt"><label for="privateText">Or paste CV text</label><textarea id="privateText" maxlength="40000">'+safe(privateText)+'</textarea>'+button('Review private text','parse')+'</section></aside>'+
+  return heading('Candidate desk','Prepare an anonymous profile, choose what is shared, and track demo applications.')+candidateLinks('candidate')+'<div class="layout"><aside class="stack"><section class="card"><h2>Fictional candidates</h2><label for="profile">Choose a demo persona</label><select id="profile">'+profiles.map(item=>'<option value="'+item.id+'"'+(selected?.id===item.id?' selected':'')+'>'+safe(item.label+' · '+item.path)+'</option>').join('')+'<option value="private"'+(draftIsPrivate?' selected':'')+'>Private CV workspace</option></select><div class="actions">'+button('Clear private CV','clear','', 'class="secondary"')+'</div></section><section class="card"><h2>Read a private CV</h2><p>PDF with selectable text, DOCX, or plain text. The file stays in this tab. Private CV data is excluded from the employer and application simulation.</p><label for="cv">Open a local file</label><input type="file" id="cv" accept=".pdf,.docx,.txt"><label for="privateText">Or paste CV text</label><textarea id="privateText" maxlength="40000">'+safe(privateText)+'</textarea>'+button('Review private text','parse')+'</section>'+sampleCvLinks()+'</aside>'+
   '<div class="stack"><form id="profileForm" class="card"><h2>'+ (draftIsPrivate?'Private review':'Anonymous profile review')+'</h2><p>'+(draftIsPrivate?'Only recognized skills are suggested. Use the editor to correct the draft. This workspace stays private.':'Only the approved profile enters the demo. Names and schools from the selected persona are excluded. Keep identifying details out of the editable fields.')+'</p><label for="skills">Skills, separated by commas</label><input id="skills" maxlength="300" value="'+safe(draft.skills.join(', '))+'"><label for="evidence">Job-relevant evidence</label><textarea id="evidence" maxlength="450">'+safe(draft.evidence)+'</textarea><label for="preferred">Preferred modality</label><select id="preferred">'+options([...modes,'Any'],draft.mode)+'</select><label for="minimum">Minimum monthly salary, MXN</label><input id="minimum" type="number" min="0" max="9999999" required value="'+safe(draft.minimum)+'"><fieldset class="profile-preferences"><legend>Private work preferences</legend><p>These fields stay in this tab and are excluded from employer views and matching.</p><div class="field-grid"><div><label for="interest">Roles or projects of interest</label><input id="interest" maxlength="120" value="'+safe(preferences.interest)+'"></div><div><label for="availability">Earliest availability</label><input id="availability" type="date" value="'+safe(preferences.availability)+'"></div><div><label for="hours">Preferred hours per week</label><input id="hours" type="number" min="1" max="60" value="'+safe(preferences.hours)+'"></div><div><label for="engagementPreference">Preferred engagement</label><select id="engagementPreference">'+options(['Open to all','Full-time','Part-time','Fixed-term project'],preferences.engagement||'Open to all')+'</select></div></div></fieldset><div class="actions"><button>'+ (draftIsPrivate?'Save private review':'Approve demo profile')+'</button>'+(copy?button('Withdraw profile','withdraw','', 'class="secondary"'):'')+'</div></form>'+
-  (copy?'<section class="card"><h2>Employer preview · '+safe(copy.id)+'</h2>'+tags(copy.skills)+'<p>'+safe(copy.evidence)+'</p></section>':'')+
+  '<section class="card"><h2>Employer view preview</h2><p>Blurred blocks represent fields excluded from this view.</p><div id="cvEmployerPreview">'+showEmployerPreview(copy||{...draft,id:selected?.id},draftIsPrivate,copy?'Approved':'Draft')+'</div></section>'+
   '<section class="card"><h2>My demo applications</h2>'+(submitted.length?submitted.map(applicationSummary).join(''):'<p>No applications for this persona.</p>')+'</section>'+applicationInbox()+
   (recommendations.length?suggestionGroups(recommendations,copy):'')+'</div></div>';
 }
@@ -424,6 +441,10 @@ async function runAI() {
   } finally {session?.destroy();}
 }
 main.addEventListener('input',event=>{
+  if(event.target.id==='skills'||event.target.id==='evidence'){
+    document.querySelector('#cvEmployerPreview').innerHTML=showEmployerPreview(currentCandidateDraft(),!selected);
+    return;
+  }
   if(event.target.id==='communitySearch'||event.target.id==='communitySort'){
     communityFilters[event.target.id==='communitySearch'?'search':'sort']=event.target.value;return refreshCommunity();
   }
@@ -480,10 +501,11 @@ main.addEventListener('submit',event=>{
   const field=id=>document.querySelector('#'+id).value;
   if(event.target.id==='heroSearchForm')return searchFromHero(field('heroSearch').trim());
   if(event.target.id==='profileForm'){
-    draft={skills:skillsOf(field('skills')),evidence:field('evidence').trim(),mode:field('preferred'),minimum:Number(field('minimum'))};
+    draft=currentCandidateDraft();
     if(selected){
-      if(!draft.skills.length||!draft.evidence) return setStatus('Add a skill and a short evidence statement before approving.');
-      approved[selected.id]={id:selected.id,...draft};
+      const projection=employerProjection(draft);
+      if(!projection.skills.length||!projection.evidence.replace(/\[redacted\]/gi,'').trim()) return setStatus('Add a skill and job-relevant evidence before approving.');
+      approved[selected.id]=projection;
     }
     workPreferences.set(preferenceKey(),{interest:field('interest').trim(),availability:field('availability'),hours:field('hours'),engagement:field('engagementPreference')});
     render();setStatus(selected?'Fictional profile approved.':'Private review saved in this tab.');

@@ -137,3 +137,9 @@ Katia spotted an empty action next to Open this section. Codex updated the tour 
 ## November 28, 2026 — Bilingual catalog agent and chat access
 
 Katia reported trouble with chat and asked to integrate an AI agent. Codex added a small bilingual text model that routes questions to catalog and help functions, optional on-device Gemini Nano with validated tool selection, and a higher layer for the open chat. Chrome verified English and Spanish questions and the fallback. The browser reported Gemini as unavailable, so tool routing was also tested with a simulated Gemini response.
+
+## November 28, 2026 — Sample CVs and employer-view preview
+
+Katia asked for downloadable Harvard-style fictional CVs and a visual explanation of anonymous screening. Codex produced five selectable-text PDFs and a ZIP, linked the files from the README and Candidate Desk, and added a browser-local employer preview. Blurred blocks represent omitted fields. Known sample identifiers and common contact formats are redacted from submitted evidence, and the approved projection is the one used in employer comparison.
+
+Chrome verified all five PDF downloads and uploads, extracted skills, the placeholder display, the approved evidence in employer comparison, and the ZIP download.

@@ -550,3 +550,17 @@ main > .company-banner.banner-field {--page-hue:#df887e}
 .guide-engine {display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.45rem .65rem;background:#ecf5fa;color:#2d4c67;font-size:.78rem}
 #enableGuideAI {font-size:.74rem;padding:.25rem .4rem;flex:none}
 @media(max-height:540px){#guideConversation{max-height:23dvh}.guide-panel{max-height:calc(100dvh - 4rem);overflow:auto}}
+
+
+/* Employer projection and intentionally non-sensitive redaction placeholders. */
+.cv-anonymous {padding:.9rem;border:1px solid var(--line);border-radius:12px;background:#f5f9fc}
+.cv-preview-heading {display:flex;justify-content:space-between;gap:.55rem;align-items:center;margin-bottom:.7rem}
+.cv-redactions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-bottom:.92rem}
+.cv-redactions>div {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.25rem .4rem;padding:.45rem .55rem;background:white;border:1px solid #d9e6ef;border-radius:8px;font-size:.84rem}
+.cv-mask {grid-row:2;display:block;height:.58rem;width:min(100%,8rem);border-radius:6px;background:repeating-linear-gradient(90deg,#73899e 0 6px,#9db2c3 6px 10px);filter:blur(2px)}
+.cv-hidden-label {grid-row:2;grid-column:2;color:#52657a;font-size:.76rem}
+.cv-anonymous h3 {margin:.7rem 0 .35rem;font-size:1.02rem}
+.cv-downloads {padding-left:1.1rem}
+.cv-downloads li+li {margin-top:.3rem}
+.cv-downloads a span {font-size:.76rem;font-weight:720;margin-left:.25rem}
+@media(max-width:500px){.cv-redactions{grid-template-columns:1fr}}

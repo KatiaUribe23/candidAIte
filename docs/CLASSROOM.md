@@ -55,3 +55,7 @@ Select **Like** to react or **Comment** to open a post thread. Comments use fict
 Interactive testing offers a 15-stop tour linking to the catalog, fit scores, community, company directory, candidate profile and private CV review, applications, employer audit, employee journey, roster, ethics guide, and chat. Two seven-scene automated players demonstrate the employee and employer flows with repeatable fictional snapshots, captions, chapter navigation, and a chat entry. See the README for entry links.
 
 Try “¿Qué proyectos de Python hay?”, “Busco una comunidad de accesibilidad”, or “How do I apply?”. **Enable Gemini Nano** checks browser and device support. The local agent stays available if Gemini cannot start or answer.
+
+## Fictional CV testing and anonymized preview
+
+The README links to each fictional PDF and a ZIP. In Candidate Desk, download a sample, upload it under Open a local file, and inspect Employer view preview. The four blur blocks are placeholders for omitted identity fields. The private file is not displayed in the employer workspace. Approved fictional profiles use the same redaction function for preview and employer comparison. Review free text for identifiers that are not recognized by the prototype.
