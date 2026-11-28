@@ -75,3 +75,9 @@ Codex built the redesign on a separate branch, retaining the prior prototype in 
 Katia requested a more polished interface with an animated gradient, images, and distinct logos for the fictional companies. Codex redesigned the jobs landing and directory, introduced original geometric company marks, and added two generated editorial photographs packaged as WebP. The hero animation runs once and respects the reduced-motion preference.
 
 Chrome checks verified image loading, the four marks, the reduced-motion behavior, mobile layout, and the existing candidate and employer workflow, including private test files and application withdrawal.
+
+## November 28, 2026 — Presentation branding on the web
+
+Katia shared the presentation as a visual reference. Codex sampled the four brand colors from the branding slide and applied the palette, Montserrat headings, the highlighted AI wordmark, and the slogan to the English demo. The animated hero draws on the cover gradient and thin rule. Homepage and directory images and fictional employer marks remain in the experience.
+
+Chrome verified the locally served Montserrat font, branding, image loading, mobile layout, reduced motion, and the candidate-to-employer workflow.
