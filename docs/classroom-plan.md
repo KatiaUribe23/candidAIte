@@ -6,7 +6,7 @@ Deliver a professional English-language prototype that instructors can test by N
 
 ## Decisions and assumptions
 
-- Katia selected an explainable rules-based core and then shared the rubric requiring actual AI use. Keep the core deterministic and add an advisory on-device AI audit for a fictional vacancy.
+- Katia selected an explainable rules-based core and then shared the rubric requiring actual AI use. Keep the core deterministic and add an advisory local classifier trained on fictional wording plus optional on-device generative AI for a fictional vacancy.
 - Build in the existing GitHub repository on the classroom demo branch. Keep the earlier work available in history and use GitHub Pages for the public demo after verification.
 - Use fictional companies, jobs, and applicants. Support a private browser-only CV reader for evaluator documents. Assume test applications and employer actions model the flow within a single tab.
 - Use the rubric's allowance for theoretical elements to document a funding and governance plan without implementing payments or live recruitment.
@@ -41,6 +41,6 @@ flowchart LR
     B --> C["Explore jobs and apply"]
     C --> D["Employer review"]
     E["Private CV"] --> F["Local skill suggestions"]
-    G["Fictional vacancy"] --> H["Rules and optional on-device AI"]
+    G["Fictional vacancy"] --> H["Rules, classifier and optional generative AI"]
     H --> D
 ```

@@ -7,7 +7,7 @@ CandidAIte is a recruitment technology startup concept in the employment and HR 
 1. Open Candidate Desk, select a fictional applicant, review their project evidence, and approve the profile. Repeat for another persona to populate comparison.
 2. Browse the Company Directory and open a role. Review the skill match, work modality, and salary breakdown. Submit a demo application.
 3. In Employer Desk, choose that role, compare approved anonymous profiles, and mark the application under review. Confirm the new status in Candidate Desk.
-4. Load the biased wording example. Review the four rule-based flags. On a supported Chrome installation, compare those flags to the optional on-device model's suggestions.
+4. Load the biased wording example. Review the four rule-based flags and the separate learned wording check. On a supported Chrome installation, compare those flags to the optional on-device model's suggestions.
 5. In Candidate Desk, open a local CV or paste text. Review or correct the skills in the private workspace. Clear the workspace when finished.
 
 Catalog edits, profile approvals, and demo applications reset on reload. Companies and candidates are fictional. Text-based PDF, DOCX, and plain text are handled in the browser. Scanned-only PDFs require pasted text. The demo does not publish or score private CV drafts. PDF.js and Mammoth are loaded from pinned package CDN URLs. Use the paste path when their downloads are unavailable.
@@ -19,8 +19,9 @@ Employer fit measures how many unique essential skills match the approved profil
 ## AI disclosure
 
 - **Development:** OpenAI Codex helped analyze the proposal, design and build the workflow, summarize research, and write checks and documentation. The team asked Codex to redesign the prototype in English, connect candidate and employer flows, use fictional data, and justify the résumé policy with evidence.
-- **Prototype:** The optional Chrome Prompt API uses an on-device Gemini Nano model to review a fixed fictional job ad. The instruction asks it to cite potentially exclusionary phrases, explain why they matter, and propose job-relevant rewrites in under 140 words. The prompt prohibits hiring decisions and legal claims. Output is advisory. Device and browser compatibility determine availability.
-- **Independent components:** The core audit and compatibility scores are deterministic JavaScript. PDF.js and Mammoth are document parsers. GitHub and GitHub Pages support version control and hosting.
+- **Prototype, always available:** A local supervised multinomial Naive Bayes text classifier compares wording with 24 hand-written fictional training examples. It flags sentences for human review. The model uses English word counts with Laplace smoothing and a conservative ratio threshold. It can miss bias or flag appropriate wording. It neither evaluates applicants nor changes compatibility scores.
+- **Prototype, optional generative AI:** The optional Chrome Prompt API uses an on-device Gemini Nano model to review a fixed fictional job ad. The instruction asks it to cite potentially exclusionary phrases, explain why they matter, and propose job-relevant rewrites in under 140 words. The prompt prohibits hiring decisions and legal claims. Output is advisory. Device and browser compatibility determine availability.
+- **Independent components:** The four wording rules and compatibility scores are deterministic JavaScript. PDF.js and Mammoth are document parsers. GitHub and GitHub Pages support version control and hosting.
 
 ## Ethical analysis
 

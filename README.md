@@ -9,4 +9,4 @@ CandidAIte is a skills-first recruiting concept and classroom prototype. Browse 
 - [CV screening policy, evidence, and fairness checks](docs/cv-screening-policy.md)
 - [Project journal](JOURNAL.md)
 
-To run the demo locally, serve this directory over HTTP with `python -m http.server 8000` and open `http://localhost:8000/`. Session changes reset on reload. On supported Chrome installations, Employer Desk can ask on-device AI to review a fixed fictional vacancy.
+To run the demo locally, serve this directory over HTTP with `python -m http.server 8000` and open `http://localhost:8000/`. Session changes reset on reload. Employer Desk includes a local learned wording classifier. On supported Chrome installations, Employer Desk can ask on-device AI to review a fixed fictional vacancy.

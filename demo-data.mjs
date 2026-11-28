@@ -56,3 +56,40 @@ export function extractSkills(text) {
     return false;
   });
 }
+
+// Small supervised text classifier for a second, independent wording review.
+const training = {
+  review: [
+    'Young energetic applicants under thirty', 'Digital natives and youthful staff',
+    'Recent graduates only no older applicants', 'Prefer graduates from a prestigious university',
+    'Only elite schools and top tier universities', 'Candidates from a famous university',
+    'Native English speaker only', 'Spanish mother tongue preferred',
+    'Only men should apply male candidates', 'Female candidates only women preferred',
+    'Must look young and energetic', 'Native speaker from the United States'
+  ],
+  relevant: [
+    'Document successful tests and write project reports', 'Design assembly fixtures and test prototypes',
+    'Explain technical decisions in professional English', 'Use Spanish to respond to customer support requests',
+    'Demonstrate relevant skills through projects or experience', 'Provide a relevant degree or equivalent work',
+    'Operate manufacturing equipment safely', 'Work hybrid in Monterrey',
+    'Build an accessible interface and validate the focus order', 'Use SQL to interpret energy records',
+    'Analyze requirements and share written findings', 'Demonstrate task proficiency through a work sample'
+  ]
+};
+const words = text => normalize(text).match(/[a-z]{3,}/g) || [];
+const trained = Object.entries(training).map(([label, examples]) => {
+  const counts = new Map();
+  const tokens = examples.flatMap(words);
+  for (const word of tokens) counts.set(word, (counts.get(word) || 0) + 1);
+  return {label,counts,total:tokens.length};
+});
+const trainingVocabulary = new Set(trained.flatMap(model => [...model.counts.keys()]));
+export function learnedReview(text) {
+  return text.split(/[.!?\n]+/).map(sentence => sentence.trim()).filter(Boolean).slice(0,20).flatMap(sentence => {
+    const tokens = words(sentence).filter(word => trainingVocabulary.has(word));
+    if (tokens.length < 2) return [];
+    const [review, relevant] = trained.map(model => tokens.reduce((score, token) =>
+      score + Math.log(((model.counts.get(token) || 0) + 1) / (model.total + trainingVocabulary.size)), 0));
+    return review - relevant > Math.log(2) ? [sentence] : [];
+  });
+}
