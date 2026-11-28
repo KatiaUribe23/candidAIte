@@ -101,3 +101,9 @@ Static checks confirmed the detail fields on all ten postings. Chrome exercised 
 Katia requested color-coded compatibility, separate job and project suggestions, clearer posting categories, application notification controls, and an anonymous social feed. Codex added labeled fit meters, job and project recommendations, and an in-app inbox with separate controls for status changes and offers. The community feed combines fictional company postings with anonymous participant calls and communities. It supports publishing, saving, registering interest, filtering, and sorting by approved skill overlap.
 
 Chrome exercised low and perfect compatibility scores, separate recommendation sections, anonymous publication and interest, skill-overlap ranking, notification preferences and read state, and the existing project-to-onboarding workflow.
+
+## November 28, 2026 — Social flyers and community spaces
+
+Katia requested a more visual social feed and the ability to create communities. Codex added original responsive flyers for fictional jobs, projects, and community invitations. The feed now supports appreciation and gives project calls and communities separate entry points. A created community gets its own page with an alias-based roster count, join and leave controls, and a discussion. The data lives in the current tab.
+
+Chrome verified flyer layout on desktop and mobile, anonymous community creation, joining and leaving, discussion posting, and the existing application and notification workflow.

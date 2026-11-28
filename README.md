@@ -4,7 +4,7 @@ Beyond bias. Towards talent.
 
 **[Open the live CandidAIte demo](https://katiauribe23.github.io/candidAIte/)**
 
-- **[Community feed](https://katiauribe23.github.io/candidAIte/#community)** · Browse company job posts and anonymous calls for projects or communities.
+- **[Community feed](https://katiauribe23.github.io/candidAIte/#community)** · Browse fictional flyers for jobs and projects, create an anonymous community, or join a discussion.
 - **[Employer demo](https://katiauribe23.github.io/candidAIte/#employer)** · Publish a detailed opportunity, audit wording, and review applications. [Open People Dashboard](https://katiauribe23.github.io/candidAIte/#people).
 - **[Employee demo](https://katiauribe23.github.io/candidAIte/#journey)** · Open Employee Journey and choose **Try an active employee** to see onboarding. [Open Candidate Desk](https://katiauribe23.github.io/candidAIte/#candidate) to edit a fictional profile and its work preferences.
 

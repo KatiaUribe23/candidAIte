@@ -120,6 +120,12 @@ const peerPosts = [
 ];
 const communityFilters = {kind:'All', search:'', sort:'Recent'};
 const interested = new Map();
+const appreciations = new Map();
+const groupMembers = new Map();
+const groupMessages = new Map([
+  ['peer-2',[{author:'Peer 218',text:'Bring one keyboard-navigation issue you have seen. We will compare fixes and document the trade-offs.'}]],
+  ['peer-3',[{author:'Peer 053',text:'For the first session, pick a public data set and note one metric you would like to visualize.'}]]
+]);
 const participantKey = () => selected?.id || 'guest';
 const hasInterest = id => interested.get(participantKey())?.has(id);
 function communityMatches(post,profile) {
@@ -129,10 +135,46 @@ function communityFit(post,profile) {
   if(!profile||!post.skills.length)return null;
   return Math.round(100*communityMatches(post,profile)/post.skills.length);
 }
+const flyerHeadlines={
+  j1:['DESIGN WHAT MOVES','Mechanical Design Associate'],
+  j2:['TEST WHAT MOVES','Robotics Test Technician'],
+  j3:['MAKE ENERGY VISIBLE','Junior Data Analyst'],
+  p1:['DESIGN. BUILD. TEST.','Robotic Gripper Test Sprint'],
+  p2:['TURN DATA INTO INSIGHT','Campus Energy Dashboard'],
+  'peer-1':['BUILD IT TOGETHER','Low-cost greenhouse monitor'],
+  'peer-2':['DESIGN FOR EVERYONE','Accessible Frontend Lab'],
+  'peer-3':['FOLLOW THE DATA','Open Energy Data Circle']
+};
+function socialFlyer(post) {
+  const organization=post.organization;
+  const theme=organization?post.company:post.kind==='Community'?'circle':'makers';
+  const category=post.kind==='Community'?'Community invitation':post.kind==='Project'?'Open project call':'Hiring announcement';
+  const [headline,subtitle]=flyerHeadlines[post.id]||[post.title,post.skills.slice(0,2).join(' · ')];
+  const details=organization?[post.mode,post.duration,companyFor(post.company).place]:[post.commitment||'Open to collaborators',...post.skills.slice(0,2)];
+  return '<div class="social-flyer flyer-'+safe(theme)+'" aria-hidden="true"><div class="flyer-content"><div class="flyer-top"><span>'+safe(organization?companyFor(post.company).name:post.author)+'</span><span>'+safe(category)+'</span></div><div class="flyer-title"><strong>'+safe(headline)+'</strong><span>'+safe(subtitle)+'</span></div><div class="flyer-bottom">'+details.filter(Boolean).map(detail=>'<span>'+safe(detail)+'</span>').join('')+'</div></div></div>';
+}
+function toggleSocial(map,id) {
+  const viewer=participantKey(), values=map.get(viewer)||new Set();
+  if(values.has(id))values.delete(id);else values.add(id);
+  map.set(viewer,values);
+  return values.has(id);
+}
+function groupPage(id) {
+  const group=peerPosts.find(post=>post.id===id&&post.kind==='Community');
+  if(!group)return heading('Community unavailable','This group may belong to an earlier browser-tab session.')+link('Back to the feed','community');
+  const members=groupMembers.get(id)||new Map(), alias=members.get(participantKey()), messages=groupMessages.get(id)||[];
+  return '<div class="community-header">'+heading(group.title,group.description)+link('Back to the feed','community')+'</div><div class="community-layout"><section class="stack">'+socialFlyer(group)+
+    '<section class="card stack"><h2>Community conversation</h2>'+
+    (alias?'<form id="groupMessage" data-group="'+safe(id)+'"><label for="groupMessageText">Write a message as '+safe(alias)+'</label><textarea id="groupMessageText" required maxlength="450" placeholder="Use fictional information"></textarea><div class="actions"><button>Post message</button></div></form>':'<p>Join this demo community to post under an alias.</p>')+
+    (messages.length?messages.map(message=>'<article class="group-message"><strong>'+safe(message.author)+'</strong><p>'+safe(message.text)+'</p></article>').join(''):'<p>No messages yet.</p>')+
+    '</section></section><aside class="card stack"><h2>About this community</h2><p>Hosted by '+safe(group.author)+'</p><p>'+safe(group.commitment||'Schedule to be decided')+'</p>'+tags(group.skills)+'<p>'+members.size+' '+(members.size===1?'member':'members')+' in this session</p>'+
+    button(alias?'Leave community':'Join community','membership',id,'aria-pressed="'+Boolean(alias)+'"')+'</aside></div>';
+}
 function communityCards() {
   const profile=selected&&approved[selected.id];
   const organizationPosts=allJobs.map(job=>({...job,kind:typeOf(job),organization:true}));
-  const items=[...peerPosts,...organizationPosts].filter(post=>
+  const mixed=[...peerPosts.filter(post=>!flyerHeadlines[post.id]),...organizationPosts.slice(0,1),...peerPosts.filter(post=>flyerHeadlines[post.id]),...organizationPosts.slice(1)];
+  const items=mixed.filter(post=>
     (communityFilters.kind==='All'||(communityFilters.kind==='Saved'?savedOpportunities.has(post.id):post.kind===communityFilters.kind))&&
     normalize([post.title,post.description,post.skills.join(' '),post.author||companyFor(post.company).name].join(' ')).includes(normalize(communityFilters.search)));
   if(communityFilters.sort==='Fit'&&profile) items.sort((a,b)=>(communityFit(b,profile)??-1)-(communityFit(a,profile)??-1));
@@ -140,18 +182,19 @@ function communityCards() {
     const company=post.organization?companyFor(post.company):null;
     const fit=communityFit(post,profile);
     const type=post.kind==='Community'?'<span class="post-kind community-kind">Community</span>':post.kind==='Project'?'<span class="post-kind project-kind">Project call</span>':'<span class="post-kind job-kind">Job offer</span>';
+    const appreciated=appreciations.get(participantKey())?.has(post.id)||false;
     const identity=company?companyMark(company):'<span class="community-avatar" aria-hidden="true">'+safe(post.author.split(' ').at(-1))+'</span>';
     return '<article class="card community-post"><div class="post-company">'+identity+'<div><strong>'+safe(company?.name||post.author)+'</strong><span>'+safe(company?'Fictional company':'Anonymous participant')+'</span></div>'+type+'</div>'+
-      '<h2>'+safe(post.title)+'</h2><p>'+safe(post.description)+'</p>'+tags(post.skills)+(post.commitment?'<p class="community-commitment">'+safe(post.commitment)+'</p>':'')+
+      '<div class="social-post-copy"><h2>'+safe(post.title)+'</h2><p>'+safe(post.description)+'</p></div>'+socialFlyer(post)+'<div class="social-meta">'+tags(post.skills)+(post.commitment?'<p class="community-commitment">'+safe(post.commitment)+'</p>':'')+
       (fit===null?'':'<div class="community-fit">'+fitBar('Skill overlap',fit)+'</div>')+
-      '<div class="actions">'+(company?link('Open opportunity','job/'+post.id):button(hasInterest(post.id)?'Withdraw interest':'I’m interested','peer-interest',post.id,'class="secondary" aria-pressed="'+Boolean(hasInterest(post.id))+'"'))+
+      '</div><div class="actions social-actions">'+(company?link('Open opportunity','job/'+post.id):post.kind==='Community'?link('Open community','group/'+post.id):button(hasInterest(post.id)?'Withdraw interest':'I’m interested','peer-interest',post.id,'class="secondary" aria-pressed="'+Boolean(hasInterest(post.id))+'"'))+button(appreciated?'Appreciated':'Appreciate','appreciate',post.id,'class="quiet" aria-pressed="'+appreciated+'"')+
       button(savedOpportunities.has(post.id)?'Saved':'Save','community-save',post.id,'class="quiet" aria-label="'+(savedOpportunities.has(post.id)?'Unsave ':'Save ')+safe(post.title)+'"')+'</div></article>';
   }).join('')||'<p class="card">No posts match these filters.</p>';
 }
 function communityPage() {
   const profile=selected&&approved[selected.id];
   return '<div class="community-header">'+heading('Community feed','Find collaborators, employment, and skill-based communities. Post a call as an anonymous participant.')+'</div>'+
-    '<div class="community-layout"><section class="stack"><details class="card community-composer"><summary>Create an anonymous call</summary><form id="communityForm"><p>Use fictional information and leave out names, contact details, schools, and identifying links. This demo keeps posts in the current tab.</p><div class="field-grid"><div><label for="communityKind">Post type</label><select id="communityKind"><option>Project</option><option>Community</option></select></div><div><label for="communityCommitment">Time commitment</label><input id="communityCommitment" maxlength="90" placeholder="e.g. 4 weeks · 2 hours/week"></div></div><label for="communityTitle">Title</label><input id="communityTitle" required maxlength="100"><label for="communityDescription">Call for collaborators</label><textarea id="communityDescription" required maxlength="650"></textarea><label for="communitySkills">Skills, separated by commas</label><input id="communitySkills" required maxlength="250"><div class="actions"><button>Publish anonymously</button></div></form></details>'+
+    '<div class="community-layout"><section class="stack"><div class="community-quick actions">'+button('Create a community','open-composer','Community')+button('Post a project call','open-composer','Project','class="secondary"')+'</div><details class="card community-composer"><summary>Create an anonymous call</summary><form id="communityForm"><p>Use fictional information and leave out names, contact details, schools, and identifying links. This demo keeps posts in the current tab.</p><div class="field-grid"><div><label for="communityKind">Post type</label><select id="communityKind"><option>Project</option><option>Community</option></select></div><div><label for="communityCommitment">Time commitment</label><input id="communityCommitment" maxlength="90" placeholder="e.g. 4 weeks · 2 hours/week"></div></div><label for="communityTitle">Title</label><input id="communityTitle" required maxlength="100"><label for="communityDescription">Call for collaborators</label><textarea id="communityDescription" required maxlength="650"></textarea><label for="communitySkills">Skills, separated by commas</label><input id="communitySkills" required maxlength="250"><div class="actions"><button>Publish anonymously</button></div></form></details>'+
     '<div class="card community-controls"><div class="feed-switch" aria-label="Post type">'+[['All','All posts'],['Job offer','Jobs'],['Project','Projects'],['Community','Communities'],['Saved','Saved']].map(([kind,label])=>button(label,'community-kind',kind,'aria-pressed="'+(kind===communityFilters.kind)+'"')).join('')+'</div><div class="field-grid"><div><label for="communitySearch">Search by skill or topic</label><input id="communitySearch" type="search" value="'+safe(communityFilters.search)+'"></div><div><label for="communitySort">Sort posts</label><select id="communitySort"><option value="Recent"'+(communityFilters.sort==='Recent'?' selected':'')+'>Feed order</option><option value="Fit"'+(communityFilters.sort==='Fit'?' selected':'')+(profile?'':' disabled')+'>Best skill overlap</option></select></div></div></div>'+
     '<div id="communityPosts" class="stack">'+communityCards()+'</div></section><aside class="stack community-aside"><section class="card"><h2>Skills-first discovery</h2>'+
     (profile?'<p>Your approved skills are used to explain overlap with each post.</p>'+tags(profile.skills):'<p>Approve a fictional profile to see skill overlap and sort by fit.</p>'+link('Open candidate desk','candidate'))+'</section>'+
@@ -286,9 +329,9 @@ function guide() {
 }
 function render() {
   const [area,id]=(location.hash.slice(1)||'jobs').split('/');
-  const pages={jobs:explore,companies:companyPage,company:()=>companyPage(id),job:()=>jobPage(id),candidate:candidatePage,journey:employeeJourney,community:communityPage,employer:employerPage,people:peopleDashboard,guide};
+  const pages={jobs:explore,companies:companyPage,company:()=>companyPage(id),job:()=>jobPage(id),candidate:candidatePage,journey:employeeJourney,community:communityPage,group:()=>groupPage(id),employer:employerPage,people:peopleDashboard,guide};
   main.innerHTML=(pages[area]||explore)();
-  const navArea=area==='company'?'companies':area==='job'?'jobs':area==='journey'?'candidate':area==='people'?'employer':area;
+  const navArea=area==='company'?'companies':area==='job'?'jobs':area==='journey'?'candidate':area==='people'?'employer':area==='group'?'community':area;
   document.querySelectorAll('header nav a').forEach(anchor=>anchor.hash==='#'+navArea?anchor.setAttribute('aria-current','page'):anchor.removeAttribute('aria-current'));
 }
 function privateDraft(text) {
@@ -400,14 +443,23 @@ main.addEventListener('submit',event=>{
     workPreferences.set(preferenceKey(),{interest:field('interest').trim(),availability:field('availability'),hours:field('hours'),engagement:field('engagementPreference')});
     render();setStatus(selected?'Fictional profile approved.':'Private review saved in this tab.');
   }
+  if(event.target.id==='groupMessage'){
+    const id=event.target.dataset.group, alias=groupMembers.get(id)?.get(participantKey()), message=field('groupMessageText').trim();
+    if(!alias||!message)return;
+    const messages=groupMessages.get(id)||[];
+    groupMessages.set(id,[{author:alias,text:message},...messages]);
+    render();return setStatus('Anonymous message posted.');
+  }
   if(event.target.id==='communityForm'){
     const title=field('communityTitle').trim(), description=field('communityDescription').trim(), skills=skillsOf(field('communitySkills'));
     if(!title||!description||!skills.length)return setStatus('Add a title, description, and at least one skill.');
     const id=peerPosts.length+1;
-    peerPosts.unshift({id:'peer-'+id,author:'Peer '+String(300+id),kind:field('communityKind'),title,description,skills,commitment:field('communityCommitment').trim()});
+    const post={id:'peer-'+id,author:'Peer '+String(300+id),kind:field('communityKind'),title,description,skills,commitment:field('communityCommitment').trim()};
+    peerPosts.unshift(post);
+    if(post.kind==='Community')groupMembers.set(post.id,new Map([[participantKey(),post.author]]));
     Object.assign(communityFilters,{kind:'All',search:'',sort:'Recent'});
     render();document.querySelector('#communityPosts h2')?.scrollIntoView({block:'nearest'});
-    return setStatus('Anonymous call published for this session.');
+    return setStatus(post.kind==='Community'?'Community created. Open it from the feed.':'Anonymous call published for this session.');
   }
   if(event.target.id==='vacancyForm'){
     const skills=skillsOf(field('requirements'));
@@ -423,16 +475,30 @@ main.addEventListener('click',event=>{
   const control=event.target.closest('button[data-action]');
   if(!control)return;
   const {action,value}=control.dataset;
+  if(action==='open-composer'){
+    document.querySelector('.community-composer').open=true;
+    document.querySelector('#communityKind').value=value;
+    return document.querySelector('#communityTitle').focus();
+  }
+  if(action==='membership'){
+    const group=peerPosts.find(post=>post.id===value&&post.kind==='Community');
+    if(!group)return;
+    const people=groupMembers.get(value)||new Map(), viewer=participantKey();
+    if(people.has(viewer))people.delete(viewer);
+    else people.set(viewer,'Member '+String(101+[...profiles.map(profile=>profile.id),'guest'].indexOf(viewer)));
+    groupMembers.set(value,people);render();
+    return setStatus(people.has(viewer)?'You joined the community.':'You left the community.');
+  }
+  if(action==='appreciate'){toggleSocial(appreciations,value);return refreshCommunity(action,value);}
   if(action==='community-kind'){communityFilters.kind=value;return refreshCommunity();}
   if(action==='community-save'){
     if(savedOpportunities.has(value))savedOpportunities.delete(value);else savedOpportunities.add(value);
     return refreshCommunity(action,value);
   }
   if(action==='peer-interest'){
-    const key=participantKey(), list=interested.get(key)||new Set();
-    if(list.has(value))list.delete(value);else list.add(value);
-    interested.set(key,list);refreshCommunity(action,value);
-    return setStatus(list.has(value)?'Interest saved in this demo.':'Interest withdrawn.');
+    const active=toggleSocial(interested,value);
+    refreshCommunity(action,value);
+    return setStatus(active?'Interest saved in this demo.':'Interest withdrawn.');
   }
   if(action==='read-alerts'&&selected){
     for(const item of inboxes.get(selected.id)||[])item.read=true;

@@ -40,7 +40,7 @@ Suggested brainstorming board to complete with the team: unequal access to hirin
 
 ## Community feed and notifications
 
-Community Feed includes company job and project posts plus anonymous participant project calls and communities. Open **Create an anonymous call** to add fictitious details, skills and time commitment. Save a post or register interest within the session. With an approved fictional profile, **Best skill overlap** ranks posts by the percentage of listed skills present in that profile. This is a discovery aid. Use the job or project detail for employer fit, candidate fit, and mutual fit.
+Community Feed includes company job and project posts plus anonymous participant project calls and communities. Open **Create an anonymous call** to add fictitious details, skills and time commitment. Posts have original, responsive flyers. Save a post, appreciate it, or register interest in a project call within the session. Select **Create a community** to publish a group as an anonymous participant. Open its page to join or leave and post in the discussion under an alias. With an approved fictional profile, **Best skill overlap** ranks posts by the percentage of listed skills present in that profile. This is a discovery aid. Use the job or project detail for employer fit, candidate fit, and mutual fit.
 
 The fit bars pair color with labels. Low fit is below 50%, medium is 50–84%, high is 85–100%, and 100% is marked as a perfect score against the current criteria. The recommendations list jobs and projects separately.
 
