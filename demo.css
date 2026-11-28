@@ -539,3 +539,6 @@ main > .company-banner.banner-field {--page-hue:#df887e}
   main > :is(.page,.role-heading,.company-banner,.directory-intro,.community-header:not(.social-masthead))::before,.visual-hero::after,
   .guide-widget:hover #guideToggle img,.guide-panel:not([hidden]) .guide-mascot{animation:none}
 }
+
+/* Styled buttons must still honor the tour's hidden state. */
+#tourPanel [hidden], #tourLaunch[hidden] { display: none; }

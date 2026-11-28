@@ -129,3 +129,7 @@ Katia requested a richer social feed and a wider layout based on the presentatio
 Katia asked for a complete onboarding tour, automated employee and employer demos, a guide mascot, page banners, and clearer company identities. Codex added a skippable welcome and 15-stop tour, two seven-scene players with chapters and captions, an original animated mascot shared with the chat, and presentation-inspired animated banners. Orbit Works, Canopy Grid, Harbor Studio, and Fieldnote Health have distinct wordmarks, geometric logos, and colors across the directory, profiles, and flyers. The README links to all three demo entry points.
 
 Chrome verified the complete tour, playback and captions, the company identities, offer and roster scenes, chat, mobile layout, and reduced-motion behavior.
+
+## November 28, 2026 — Guided tour button visibility
+
+Katia spotted an empty action next to Open this section. Codex updated the tour styles to honor the hidden attribute and versioned the stylesheet. The sample community and chat actions remain available in their respective steps.
