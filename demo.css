@@ -213,3 +213,54 @@ footer strong { font-family: Montserrat, Gotham, system-ui, sans-serif; }
 .journey-preferences {margin-bottom:1rem}
 @media(max-width:790px){.role-layout{grid-template-columns:1fr}.role-application{position:static}}
 @media(max-width:500px){.field-grid{grid-template-columns:1fr}}
+
+
+/* Compatibility indicators, opportunity types and notification inbox */
+.fit-panel { padding:.75rem; margin:.8rem 0; border:1px solid var(--line); border-radius:10px; background:#f7fafc; }
+.fit-row { --fit-color:#586779; margin-bottom:.7rem; }
+.fit-low { --fit-color:#ad2826; }
+.fit-medium { --fit-color:#997000; }
+.fit-high { --fit-color:#16724e; }
+.fit-label { display:flex; justify-content:space-between; gap:.4rem; flex-wrap:wrap; font-size:.9rem; }
+.fit-label span { color:var(--fit-color); font-weight:730; }
+.fit-row meter { display:block; height:.75rem; margin-top:.22rem; appearance:none; background:#dce5ee; border-radius:50px; overflow:hidden; }
+.fit-row meter::-webkit-meter-bar { background:#dce5ee; border:0; border-radius:50px; }
+.fit-row meter::-webkit-meter-optimum-value, .fit-row meter::-webkit-meter-suboptimum-value, .fit-row meter::-webkit-meter-even-less-good-value { background:var(--fit-color); border-radius:50px; }
+.fit-row meter::-moz-meter-bar { background:var(--fit-color); border-radius:50px; }
+.fit-example { color:var(--muted); font-size:.9rem; }
+.post-kind.job-kind { color:#174d86; background:#deedfb; border:1px solid #aecbea; }
+.post-kind.project-kind { color:#0d6049; background:#e0f4ec; border:1px solid #9bceba; }
+.job-post { --posting-color:#286aa6; }
+.project-post { --posting-color:#168567; }
+.opportunity-post, .job-card.project-post, .job-card.job-post { border-inline-start:3px solid var(--posting-color); }
+.opportunity-post.active { border-inline-start:5px solid var(--posting-color); }
+.opportunity-post .post-kind { white-space:normal; text-align:center; }
+.feed-switch button[data-value="Project"][aria-pressed="true"] { background:#0d6049; border-color:#0d6049 }
+.role-heading .post-kind { margin-left:auto; align-self:center; }
+.related-opportunities { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem; margin-top:1.4rem; }
+.suggestion-group .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); }
+.inbox-heading { display:flex; justify-content:space-between; gap:.65rem; align-items:baseline; }
+.inbox-heading h2 { margin-bottom:.25rem; }
+.application-inbox { margin-top:1rem; }
+.inbox-list { list-style:none; padding:0; }
+.inbox-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.15rem .5rem; border:1px solid var(--line); border-radius:8px; padding:.55rem .7rem; margin-bottom:.45rem; }
+.inbox-list li.unread { border-inline-start:4px solid var(--brand-blue); background:#eef6fc; }
+.inbox-list li a { font-weight:650; }
+.inbox-list li span { grid-row:2; color:var(--muted); }
+.inbox-list li strong { grid-row:1; grid-column:2; font-size:.8rem; color:var(--brand-blue); }
+@media(max-width:790px){.related-opportunities{grid-template-columns:1fr}.role-heading{flex-wrap:wrap}.role-heading .post-kind{margin:0 0 .65rem}}
+
+.community-header { padding:.85rem 1.3rem .5rem;border-inline-start:5px solid var(--brand-blue);background:linear-gradient(112deg,#e5f2f8,#f8fbf8);border-radius:12px;margin-bottom:1rem }
+.community-layout { display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,.7fr);gap:1rem;align-items:start }
+.community-composer summary { font:750 1.15rem Montserrat,system-ui,sans-serif;color:var(--brand-blue);cursor:pointer }
+.community-composer form { margin-top:.75rem }
+.community-post .post-company { margin-bottom:.8rem }
+.community-post h2 { margin:.5rem 0 }
+.community-post p { color:#344861 }
+.community-post .tags { margin-bottom:.7rem }
+.community-avatar { display:grid;place-items:center;width:48px;height:48px;border-radius:13px;color:#124465;background:linear-gradient(135deg,#e3f0fa,#c4e0ee);font-weight:800;flex:none }
+.community-kind { background:#eee8fb;color:#583e85;border:1px solid #d7c8f0 }
+.community-commitment { font-size:.9rem }
+.community-fit { padding:.55rem .7rem .25rem;background:#f3f8fb;border-radius:8px;margin-top:.65rem;max-width:390px }
+.community-aside { position:sticky;top:1rem }
+@media(max-width:790px){.community-layout{grid-template-columns:1fr}.community-aside{position:static}}

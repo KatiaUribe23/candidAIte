@@ -9,6 +9,8 @@ const opportunityFilters = {search:'', mode:'All', kind:'All'};
 const savedOpportunities = new Set();
 let featuredOpportunity = allJobs[0].id;
 const applications = [];
+const inboxes = new Map();
+const alertPreferences = new Map();
 const engagements = [{job:'j2',profile:'C-061',completed:['Welcome briefing']}];
 let workforceCompany = 'orbit';
 const approved = {};
@@ -28,19 +30,25 @@ const button = (label,action,value='',extra='') => '<button type="button" data-a
 const link = (label,target) => '<a class="button secondary" href="#'+safe(target)+'">'+safe(label)+'</a>';
 const skillsOf = text => [...new Map(text.split(/[;,\n]/).map(value=>value.trim()).filter(Boolean).map(value=>[normalize(value),value])).values()].slice(0,20);
 const pct = value => value===null?'Unavailable':value+'%';
+function fitBar(label, value) {
+  const level=value===null?'unavailable':value>=85?'high':value>=50?'medium':'low';
+  const caption=value===100?(label==='Skill overlap'?'All skills overlap':'Perfect match'):{high:'High fit',medium:'Medium fit',low:'Low fit',unavailable:'Unavailable'}[level];
+  return '<div class="fit-row fit-'+level+'"><div class="fit-label"><strong>'+label+'</strong><span>'+pct(value)+(value===null?'':' · '+caption)+'</span></div>'+
+    (value===null?'':'<meter min="0" max="100" low="50" high="85" optimum="100" value="'+value+'" aria-label="'+label+'" aria-valuetext="'+value+' percent, '+caption+'"></meter>')+'</div>';
+}
 function score(profile, job) {
   const result=match(profile,job);
-  return '<div class="metric"><strong class="match">Mutual fit '+pct(result.mutual)+'</strong><div>Employer fit '+pct(result.employer)+' · Candidate fit '+pct(result.candidate)+'</div>'+
-    (result.mutual===null?'':'<meter min="0" max="100" value="'+result.mutual+'" aria-label="Mutual fit"></meter>')+
-    '<div class="muted detail">Matched: '+safe(result.matched.join(', ')||'None')+'<br>Missing: '+safe(result.missing.join(', ')||'None')+'<br>Modality '+(result.mode?'meets':'does not meet')+' preference · Salary '+(result.salary?'meets':'is below')+' minimum</div></div>';
+  return '<div class="metric fit-panel">'+fitBar('Mutual fit',result.mutual)+fitBar('Employer fit',result.employer)+fitBar('Candidate fit',result.candidate)+
+    '<div class="muted detail">Matched: '+safe(result.matched.join(', ')||'None')+'<br>Missing: '+safe(result.missing.join(', ')||'None')+'<br>Modality '+(result.mode?'meets':'does not meet')+' preference · Compensation '+(result.salary?'meets':'is below')+' minimum</div></div>';
 }
 function jobCard(job,profile) {
   const company=companyFor(job.company);
-  return '<article class="card job-card"><div class="row">'+companyMark(company)+'<span>'+safe(company.name)+'<br><span class="muted detail">'+safe(company.place)+'</span></span></div><h2>'+safe(job.title)+'</h2><p>'+safe(job.description)+'</p>'+tags([job.mode,payOf(job),...job.skills])+
-    (profile?score(profile,job):'')+'<div class="actions">'+link('View role','job/'+job.id)+'</div></article>';
+  return '<article class="card job-card '+(isProject(job)?'project-post':'job-post')+'"><div class="row">'+companyMark(company)+'<span>'+safe(company.name)+'<br><span class="muted detail">'+safe(company.place)+'</span></span>'+kindBadge(job)+'</div><h2>'+safe(job.title)+'</h2><p>'+safe(job.description)+'</p>'+tags([job.mode,payOf(job),...job.skills])+
+    (profile?score(profile,job):'')+'<div class="actions">'+link(isProject(job)?'View project':'View job','job/'+job.id)+'</div></article>';
 }
 const isProject = job => Boolean(job.duration);
 const typeOf = job => isProject(job) ? 'Project' : 'Job offer';
+const kindBadge = job => '<span class="post-kind '+(isProject(job)?'project-kind':'job-kind')+'">'+(isProject(job)?'Fixed-term project':'Job offer')+'</span>';
 const payOf = job => cash(job.salary) + (isProject(job) ? ' MXN monthly equivalent' : ' MXN per month');
 function filteredOpportunities() {
   const {search, mode, kind} = opportunityFilters;
@@ -50,7 +58,7 @@ function filteredOpportunities() {
 }
 function opportunityPost(job) {
   const company = companyFor(job.company);
-  return '<article class="opportunity-post'+(job.id===featuredOpportunity?' active':'')+'"><div class="post-company">'+companyMark(company)+'<div><strong>'+safe(company.name)+'</strong><span>'+safe(company.sector+' · '+company.place)+'</span></div><span class="post-kind'+(isProject(job)?' project-kind':'')+'">'+typeOf(job)+'</span></div>'+
+  return '<article class="opportunity-post '+(isProject(job)?'project-post':'job-post')+(job.id===featuredOpportunity?' active':'')+'"><div class="post-company">'+companyMark(company)+'<div><strong>'+safe(company.name)+'</strong><span>'+safe(company.sector+' · '+company.place)+'</span></div>'+kindBadge(job)+'</div>'+
     '<h3>'+safe(job.title)+'</h3><p>'+safe(job.description)+'</p><div class="post-meta">'+safe([job.mode,isProject(job)?job.duration:payOf(job)].join(' · '))+'</div>'+
     '<div class="actions">'+button('Preview '+(isProject(job)?'project':'job'),'preview',job.id,'class="secondary" aria-pressed="'+(job.id===featuredOpportunity)+'"')+
     button(savedOpportunities.has(job.id)?'Saved':'Save','save',job.id,'class="quiet" aria-label="'+(savedOpportunities.has(job.id)?'Unsave ':'Save ')+safe(job.title)+'"')+'</div></article>';
@@ -74,7 +82,7 @@ function roleSections(job,compact=false) {
 function opportunityPreview(job) {
   if (!job) return '<div class="preview-empty"><h2>No opportunities here</h2><p>Try a different filter or save a posting to revisit it.</p></div>';
   const company=companyFor(job.company), profile=selected&&approved[selected.id];
-  return '<div class="opportunity-cover banner-'+safe(company.id)+'">'+companyMark(company)+'<span class="post-kind">'+typeOf(job)+'</span></div><div class="opportunity-body">'+
+  return '<div class="opportunity-cover banner-'+safe(company.id)+'">'+companyMark(company)+kindBadge(job)+'</div><div class="opportunity-body">'+
     '<p class="preview-eyebrow">'+safe(company.name+' · '+company.place)+'</p><h2>'+safe(job.title)+'</h2><p>'+safe(job.description)+'</p>'+
     factList([['Team',job.team],['Engagement',job.engagement],['Work modality',job.mode],[isProject(job)?'Stipend':'Compensation',payOf(job)],['Schedule',job.schedule],['Timeline',job.duration]])+
     (isProject(job)?'<h3>Expected deliverable</h3><p>'+safe(job.deliverable)+'</p>':'')+
@@ -97,7 +105,7 @@ function refreshOpportunities(focusAction,focusValue) {
 function explore() {
   const {matches,preview}=opportunityPanels();
   return '<section class="hero opportunity-hero"><div class="hero-content"><p class="hero-kicker">Beyond bias. Towards talent.</p><h1>Find work that <em>fits both sides.</em></h1><p>Explore job offers and project briefs from fictional teams. Find work by the skills you can show.</p><div class="actions"><a class="button secondary" href="#opportunitySearch">Explore opportunities</a>'+link('Company directory','companies')+'</div></div><div class="hero-media"><img src="./studio-team.webp" alt="Colleagues collaborating around a table in a design studio" fetchpriority="high"><a class="hero-guide" href="#guide">How the demo works</a></div></section>'+
-  '<section class="discovery" id="opportunitySearch" tabindex="-1"><div class="discovery-heading"><div><h2>Opportunity feed</h2><p>Job offers and project briefs posted by fictional employers.</p></div><span class="demo">'+companies.length+' demo companies</span></div><div class="discovery-controls"><div class="feed-switch" aria-label="Opportunity type">'+['All','Job offer','Project','Saved'].map(kind=>button({All:'All opportunities','Job offer':'Jobs',Project:'Projects',Saved:'Saved'}[kind],'kind',kind,'aria-pressed="'+(kind===opportunityFilters.kind)+'"')).join('')+'</div><div class="feed-filters"><div><label for="search">Search by title, skill or company</label><input id="search" type="search" placeholder="Search opportunities" value="'+safe(opportunityFilters.search)+'"></div><div><label for="modeFilter">Work modality</label><select id="modeFilter">'+options(['All',...modes],opportunityFilters.mode)+'</select></div></div></div>'+
+  '<section class="discovery" id="opportunitySearch" tabindex="-1"><div class="discovery-heading"><div><h2>Opportunity feed</h2><p>Job offers describe an employment role. Fixed-term projects specify a timeline and deliverable.</p></div><span class="demo">'+companies.length+' demo companies</span></div><div class="discovery-controls"><div class="feed-switch" aria-label="Opportunity type">'+['All','Job offer','Project','Saved'].map(kind=>button({All:'All opportunities','Job offer':'Jobs',Project:'Projects',Saved:'Saved'}[kind],'kind',kind,'aria-pressed="'+(kind===opportunityFilters.kind)+'"')).join('')+'</div><div class="feed-filters"><div><label for="search">Search by title, skill or company</label><input id="search" type="search" placeholder="Search opportunities" value="'+safe(opportunityFilters.search)+'"></div><div><label for="modeFilter">Work modality</label><select id="modeFilter">'+options(['All',...modes],opportunityFilters.mode)+'</select></div></div></div>'+
   '<div class="feed-layout"><section class="feed-results"><h3 id="jobCount" aria-live="polite">'+matches.length+' '+(opportunityFilters.kind==='All'?'open opportunities':'results')+'</h3><div id="results">'+(matches.map(opportunityPost).join('')||'<p class="result-empty">No postings match those filters.</p>')+'</div></section><section class="opportunity-preview" id="opportunityPreview" tabindex="-1" aria-label="Selected opportunity">'+opportunityPreview(preview)+'</section></div></section>';
 }
 function companyPage(id) {
@@ -105,15 +113,75 @@ function companyPage(id) {
   if (company) return '<section class="company-banner banner-'+safe(company.id)+'">'+companyMark(company)+heading(company.name,company.description)+tags([company.sector,company.place,'Fictional company'])+'</section><div class="cards">'+allJobs.filter(job=>job.company===id).map(job=>jobCard(job)).join('')+'</div>';
   return '<section class="directory-intro"><div>'+heading('Company directory','Explore fictional employers and the roles they offer.')+'</div><img src="./research-studio.webp" alt="A bright research studio with desks and tall windows"></section><div class="cards company-grid">'+companies.map(item=>'<article class="card company-card banner-'+safe(item.id)+'"><div class="company-cover">'+companyMark(item)+'</div><div class="company-body"><h2>'+safe(item.name)+'</h2>'+tags([item.sector,item.place])+'<p>'+safe(item.description)+'</p>'+link('Company profile','company/'+item.id)+'</div></article>').join('')+'</div>';
 }
+const peerPosts = [
+  {id:'peer-1', author:'Peer 104',kind:'Project',title:'Build a low-cost greenhouse monitor',description:'Looking for collaborators to prototype an open-source humidity monitor. We will document wiring, thresholds, and the test procedure.',skills:['Arduino','Python','Prototyping'],commitment:'4 weeks · 3 hours/week'},
+  {id:'peer-2', author:'Peer 218',kind:'Community',title:'Accessible Frontend Lab',description:'A weekly peer group for testing keyboard navigation and sharing accessibility work samples.',skills:['Accessibility','JavaScript','Git'],commitment:'Weekly · 1 hour'},
+  {id:'peer-3', author:'Peer 053',kind:'Community',title:'Open Energy Data Circle',description:'Practice visualizing public energy datasets and compare approaches to missing records.',skills:['SQL','Python','Data visualization'],commitment:'Every other week · 90 minutes'}
+];
+const communityFilters = {kind:'All', search:'', sort:'Recent'};
+const interested = new Map();
+const participantKey = () => selected?.id || 'guest';
+const hasInterest = id => interested.get(participantKey())?.has(id);
+function communityMatches(post,profile) {
+  return post.skills.filter(skill=>profile.skills.some(value=>normalize(value)===normalize(skill))).length;
+}
+function communityFit(post,profile) {
+  if(!profile||!post.skills.length)return null;
+  return Math.round(100*communityMatches(post,profile)/post.skills.length);
+}
+function communityCards() {
+  const profile=selected&&approved[selected.id];
+  const organizationPosts=allJobs.map(job=>({...job,kind:typeOf(job),organization:true}));
+  const items=[...peerPosts,...organizationPosts].filter(post=>
+    (communityFilters.kind==='All'||(communityFilters.kind==='Saved'?savedOpportunities.has(post.id):post.kind===communityFilters.kind))&&
+    normalize([post.title,post.description,post.skills.join(' '),post.author||companyFor(post.company).name].join(' ')).includes(normalize(communityFilters.search)));
+  if(communityFilters.sort==='Fit'&&profile) items.sort((a,b)=>(communityFit(b,profile)??-1)-(communityFit(a,profile)??-1));
+  return items.map(post=>{
+    const company=post.organization?companyFor(post.company):null;
+    const fit=communityFit(post,profile);
+    const type=post.kind==='Community'?'<span class="post-kind community-kind">Community</span>':post.kind==='Project'?'<span class="post-kind project-kind">Project call</span>':'<span class="post-kind job-kind">Job offer</span>';
+    const identity=company?companyMark(company):'<span class="community-avatar" aria-hidden="true">'+safe(post.author.split(' ').at(-1))+'</span>';
+    return '<article class="card community-post"><div class="post-company">'+identity+'<div><strong>'+safe(company?.name||post.author)+'</strong><span>'+safe(company?'Fictional company':'Anonymous participant')+'</span></div>'+type+'</div>'+
+      '<h2>'+safe(post.title)+'</h2><p>'+safe(post.description)+'</p>'+tags(post.skills)+(post.commitment?'<p class="community-commitment">'+safe(post.commitment)+'</p>':'')+
+      (fit===null?'':'<div class="community-fit">'+fitBar('Skill overlap',fit)+'</div>')+
+      '<div class="actions">'+(company?link('Open opportunity','job/'+post.id):button(hasInterest(post.id)?'Withdraw interest':'I’m interested','peer-interest',post.id,'class="secondary" aria-pressed="'+Boolean(hasInterest(post.id))+'"'))+
+      button(savedOpportunities.has(post.id)?'Saved':'Save','community-save',post.id,'class="quiet" aria-label="'+(savedOpportunities.has(post.id)?'Unsave ':'Save ')+safe(post.title)+'"')+'</div></article>';
+  }).join('')||'<p class="card">No posts match these filters.</p>';
+}
+function communityPage() {
+  const profile=selected&&approved[selected.id];
+  return '<div class="community-header">'+heading('Community feed','Find collaborators, employment, and skill-based communities. Post a call as an anonymous participant.')+'</div>'+
+    '<div class="community-layout"><section class="stack"><details class="card community-composer"><summary>Create an anonymous call</summary><form id="communityForm"><p>Use fictional information and leave out names, contact details, schools, and identifying links. This demo keeps posts in the current tab.</p><div class="field-grid"><div><label for="communityKind">Post type</label><select id="communityKind"><option>Project</option><option>Community</option></select></div><div><label for="communityCommitment">Time commitment</label><input id="communityCommitment" maxlength="90" placeholder="e.g. 4 weeks · 2 hours/week"></div></div><label for="communityTitle">Title</label><input id="communityTitle" required maxlength="100"><label for="communityDescription">Call for collaborators</label><textarea id="communityDescription" required maxlength="650"></textarea><label for="communitySkills">Skills, separated by commas</label><input id="communitySkills" required maxlength="250"><div class="actions"><button>Publish anonymously</button></div></form></details>'+
+    '<div class="card community-controls"><div class="feed-switch" aria-label="Post type">'+[['All','All posts'],['Job offer','Jobs'],['Project','Projects'],['Community','Communities'],['Saved','Saved']].map(([kind,label])=>button(label,'community-kind',kind,'aria-pressed="'+(kind===communityFilters.kind)+'"')).join('')+'</div><div class="field-grid"><div><label for="communitySearch">Search by skill or topic</label><input id="communitySearch" type="search" value="'+safe(communityFilters.search)+'"></div><div><label for="communitySort">Sort posts</label><select id="communitySort"><option value="Recent"'+(communityFilters.sort==='Recent'?' selected':'')+'>Feed order</option><option value="Fit"'+(communityFilters.sort==='Fit'?' selected':'')+(profile?'':' disabled')+'>Best skill overlap</option></select></div></div></div>'+
+    '<div id="communityPosts" class="stack">'+communityCards()+'</div></section><aside class="stack community-aside"><section class="card"><h2>Skills-first discovery</h2>'+
+    (profile?'<p>Your approved skills are used to explain overlap with each post.</p>'+tags(profile.skills):'<p>Approve a fictional profile to see skill overlap and sort by fit.</p>'+link('Open candidate desk','candidate'))+'</section>'+
+    '<section class="card"><h2>Explore the catalog</h2><p>Open a vacancy for two-way fit, compensation and application details.</p>'+link('Browse opportunities','jobs')+'</section></aside></div>';
+}
+function refreshCommunity(action,value) {
+  document.querySelector('#communityPosts').innerHTML=communityCards();
+  document.querySelectorAll('[data-action="community-kind"]').forEach(control=>control.setAttribute('aria-pressed',String(control.dataset.value===communityFilters.kind)));
+  if(action) [...main.querySelectorAll('[data-action="'+action+'"]')].find(control=>control.dataset.value===value)?.focus();
+}
+function suggestionGroups(choices,profile) {
+  return [false,true].map(project=>{
+    const items=choices.filter(job=>isProject(job)===project).slice(0,2);
+    if(!items.length)return '';
+    return '<section class="suggestion-group"><h2>'+(project?'Suggested projects':'Suggested jobs')+'</h2><div class="cards">'+items.map(job=>jobCard(job,profile)).join('')+'</div></section>';
+  }).join('');
+}
+function relatedTo(job) {
+  const similarity = other => Number(other.company===job.company)+other.skills.filter(skill=>job.skills.some(required=>normalize(required)===normalize(skill))).length*2;
+  return allJobs.filter(other=>other.id!==job.id).sort((a,b)=>similarity(b)-similarity(a));
+}
 function jobPage(id) {
   const job=jobFor(id);
   if (!job) return heading('Role unavailable','Return to Explore Jobs to find another opening.');
   const profile=selected && approved[selected.id], company=companyFor(job.company);
-  const exists=selected && applications.some(application=>application.job===id && application.profile===selected.id);
-  return '<div class="role-heading">'+companyMark(company)+heading(job.title,company.name+' · '+company.place)+'</div><div class="role-layout"><section class="card role-detail"><h2>About this '+(isProject(job)?'project':'role')+'</h2><p>'+safe(job.summary||job.description)+'</p>'+
+  const application=selected && applications.find(item=>item.job===id && item.profile===selected.id);
+  return '<div class="role-heading">'+companyMark(company)+heading(job.title,company.name+' · '+company.place)+kindBadge(job)+'</div><div class="role-layout"><section class="card role-detail"><h2>About this '+(isProject(job)?'project':'role')+'</h2><p>'+safe(job.summary||job.description)+'</p>'+
     factList([['Team',job.team],['Engagement',job.engagement],['Work modality',job.mode],[isProject(job)?'Stipend':'Compensation',payOf(job)],['Schedule',job.schedule],['Timeline',job.duration]])+
     (isProject(job)?'<h3>Expected deliverable</h3><p>'+safe(job.deliverable)+'</p>':'')+'<h3>Essential skills</h3>'+tags(job.skills)+roleSections(job)+link('Company profile','company/'+company.id)+'</section><section class="card role-application"><h2>Your application</h2>'+
-    (profile?score(profile,job)+(exists?'<p>Application submitted.</p>':button('Submit demo application','apply',id)):'<p>Approve a fictional profile to apply in the classroom simulation.</p>'+link('Open candidate desk','candidate'))+'</section></div>';
+    (profile?score(profile,job)+(application?'<p>Application status: '+safe(application.status)+'.</p>':button('Submit demo application','apply',id)):(selected?'<p class="fit-example">Example fit for the selected fictional persona.</p>'+score(selected,job):'')+'<p>Approve a fictional profile to apply in the classroom simulation.</p>'+link('Open candidate desk','candidate'))+'</section></div><div class="related-opportunities">'+suggestionGroups(relatedTo(job),profile)+'</div>';
 }
 const milestones = job => isProject(job)
   ? ['Welcome briefing','Review the project brief','Submit the deliverable']
@@ -136,7 +204,7 @@ function employeeJourney() {
     '<section class="card stack"><h2>Onboarding & milestones</h2>'+(work.length?work.map(item=>{
       const job=jobFor(item.job), company=companyFor(job.company), steps=milestones(job);
       return '<article class="journey-card">'+companyMark(company)+'<h3>'+safe(job.title)+'</h3><p>'+safe(company.name)+' · '+safe(typeOf(job))+'</p>'+factList([['Team',job.team],['Schedule',job.schedule],['Work modality',job.mode]])+'<progress value="'+item.completed.length+'" max="'+steps.length+'" aria-label="Onboarding progress"></progress><ul class="milestones">'+steps.map((step,index)=>'<li><label><input type="checkbox" data-milestone="'+index+'" data-engagement="'+safe(job.id)+'"'+(item.completed.includes(step)?' checked':'')+'> '+safe(step)+'</label></li>').join('')+'</ul></article>';
-    }).join(''):'<p>Accept a demo offer to start onboarding, or preview a fictional employee who has already joined a team.</p><div class="actions">'+button('Try an active employee','employee-example')+link('Open candidate desk','candidate')+'</div>')+'</section></div>';
+    }).join(''):'<p>Accept a demo offer to start onboarding, or preview a fictional employee who has already joined a team.</p><div class="actions">'+button('Try an active employee','employee-example')+link('Open candidate desk','candidate')+'</div>')+'</section></div>'+applicationInbox();
 }
 function peopleDashboard() {
   const company=companyFor(workforceCompany);
@@ -151,17 +219,34 @@ function peopleDashboard() {
       return '<tr><th scope="row">'+safe(person.label)+'</th><td>'+safe(job.title)+'<br><span class="muted">'+safe(isProject(job)?'Project collaborator':'Employee')+'</span></td><td>'+safe(job.team||'Team not specified')+'<br><span class="muted">'+safe(job.mode)+'</span></td><td>'+item.completed.length+' / '+milestones(job).length+' milestones</td></tr>';
     }).join('')+'</tbody></table></div>':'<p>There are no accepted offers for this demo company yet.</p>')+'</section>';
 }
+const defaultAlerts={status:true,offer:true};
+const alertSettings=profile=>alertPreferences.get(profile)||defaultAlerts;
+function notifyApplicant(item, category, message) {
+  if(!alertSettings(item.profile)[category])return;
+  const messages=inboxes.get(item.profile)||[];
+  inboxes.set(item.profile,[{message,job:item.job,read:false},...messages]);
+}
+function applicationInbox() {
+  if(!selected)return '';
+  const messages=inboxes.get(selected.id)||[], settings=alertSettings(selected.id);
+  const unread=messages.filter(message=>!message.read).length;
+  const checkbox=(key,label)=>'<label><input type="checkbox" data-alert="'+key+'"'+(settings[key]?' checked':'')+'> '+label+'</label>';
+  return '<section class="card application-inbox"><div class="inbox-heading"><h2>Application notifications</h2><span class="tag">'+unread+' unread</span></div><p>In-app notifications for this fictional persona and browser tab.</p>'+
+    '<fieldset class="profile-preferences"><legend>Notify me about</legend>'+checkbox('status','Application status changes')+checkbox('offer','New offers')+'</fieldset>'+
+    (messages.length?'<ul class="inbox-list">'+messages.map(item=>'<li class="'+(item.read?'read':'unread')+'"><a href="#job/'+safe(item.job)+'">'+safe(jobFor(item.job).title)+'</a><span>'+safe(item.message)+'</span>'+(item.read?'':'<strong>New</strong>')+'</li>').join('')+'</ul>':'<p>No notifications yet.</p>')+
+    (unread?button('Mark all as read','read-alerts','','class="secondary"'):'')+'</section>';
+}
 function candidatePage() {
   const preferences=workPreferences.get(preferenceKey())||{};
   const draftIsPrivate=!selected;
   const copy=selected && approved[selected.id];
   const submitted=selected?applications.filter(item=>item.profile===selected.id):[];
-  const recommendations=copy?[...allJobs].sort((a,b)=>(match(copy,b).mutual??-1)-(match(copy,a).mutual??-1)).slice(0,3):[];
+  const recommendations=copy?[...allJobs].sort((a,b)=>(match(copy,b).mutual??-1)-(match(copy,a).mutual??-1)) : [];
   return heading('Candidate desk','Prepare an anonymous profile, choose what is shared, and track demo applications.')+candidateLinks('candidate')+'<div class="layout"><aside class="stack"><section class="card"><h2>Fictional candidates</h2><label for="profile">Choose a demo persona</label><select id="profile">'+profiles.map(item=>'<option value="'+item.id+'"'+(selected?.id===item.id?' selected':'')+'>'+safe(item.label+' · '+item.path)+'</option>').join('')+'<option value="private"'+(draftIsPrivate?' selected':'')+'>Private CV workspace</option></select><div class="actions">'+button('Clear private CV','clear','', 'class="secondary"')+'</div></section><section class="card"><h2>Read a private CV</h2><p>PDF with selectable text, DOCX, or plain text. The file stays in this tab. Private CV data is excluded from the employer and application simulation.</p><label for="cv">Open a local file</label><input type="file" id="cv" accept=".pdf,.docx,.txt"><label for="privateText">Or paste CV text</label><textarea id="privateText" maxlength="40000">'+safe(privateText)+'</textarea>'+button('Review private text','parse')+'</section></aside>'+
   '<div class="stack"><form id="profileForm" class="card"><h2>'+ (draftIsPrivate?'Private review':'Anonymous profile review')+'</h2><p>'+(draftIsPrivate?'Only recognized skills are suggested. Use the editor to correct the draft. This workspace stays private.':'Only the approved profile enters the demo. Names and schools from the selected persona are excluded. Keep identifying details out of the editable fields.')+'</p><label for="skills">Skills, separated by commas</label><input id="skills" maxlength="300" value="'+safe(draft.skills.join(', '))+'"><label for="evidence">Job-relevant evidence</label><textarea id="evidence" maxlength="450">'+safe(draft.evidence)+'</textarea><label for="preferred">Preferred modality</label><select id="preferred">'+options([...modes,'Any'],draft.mode)+'</select><label for="minimum">Minimum monthly salary, MXN</label><input id="minimum" type="number" min="0" max="9999999" required value="'+safe(draft.minimum)+'"><fieldset class="profile-preferences"><legend>Private work preferences</legend><p>These fields stay in this tab and are excluded from employer views and matching.</p><div class="field-grid"><div><label for="interest">Roles or projects of interest</label><input id="interest" maxlength="120" value="'+safe(preferences.interest)+'"></div><div><label for="availability">Earliest availability</label><input id="availability" type="date" value="'+safe(preferences.availability)+'"></div><div><label for="hours">Preferred hours per week</label><input id="hours" type="number" min="1" max="60" value="'+safe(preferences.hours)+'"></div><div><label for="engagementPreference">Preferred engagement</label><select id="engagementPreference">'+options(['Open to all','Full-time','Part-time','Fixed-term project'],preferences.engagement||'Open to all')+'</select></div></div></fieldset><div class="actions"><button>'+ (draftIsPrivate?'Save private review':'Approve demo profile')+'</button>'+(copy?button('Withdraw profile','withdraw','', 'class="secondary"'):'')+'</div></form>'+
   (copy?'<section class="card"><h2>Employer preview · '+safe(copy.id)+'</h2>'+tags(copy.skills)+'<p>'+safe(copy.evidence)+'</p></section>':'')+
-  (recommendations.length?'<section><h2>Recommended jobs</h2><div class="cards">'+recommendations.map(job=>jobCard(job,copy)).join('')+'</div></section>':'')+
-  '<section class="card"><h2>My demo applications</h2>'+(submitted.length?submitted.map(applicationSummary).join(''):'<p>No applications for this persona.</p>')+'</section></div></div>';
+  '<section class="card"><h2>My demo applications</h2>'+(submitted.length?submitted.map(applicationSummary).join(''):'<p>No applications for this persona.</p>')+'</section>'+applicationInbox()+
+  (recommendations.length?suggestionGroups(recommendations,copy):'')+'</div></div>';
 }
 const postingFields = [
   ['responsibilities','Responsibilities'],
@@ -194,14 +279,14 @@ function findingsMarkup() {
 function guide() {
   return heading('How CandidAIte works','A classroom demonstration of candidate control, job relevance and human review.')+
   '<div class="cards"><section class="card"><h2>Prepare a profile</h2><p>Choose a fictional candidate, review the skills and evidence, and approve the employer preview. A real CV can be read in a separate private workspace.</p>'+link('Candidate desk','candidate')+'</section>'+
-  '<section class="card"><h2>Explore and apply</h2><p>Browse company posts for job offers and project briefs. Preview the deliverables and apply with an approved fictional profile. Track the application in Employee Journey.</p>'+link('Find a role','jobs')+'</section>'+
+  '<section class="card"><h2>Explore and apply</h2><p>Browse company posts for job offers and project briefs, or use Community Feed to discover and publish anonymous calls. Preview the deliverables and apply with an approved fictional profile. Track the application in Employee Journey.</p>'+link('Find a role','jobs')+'</section>'+
   '<section class="card"><h2>Review talent</h2><p>Audit wording, compare anonymous evidence, and send a demo offer after review. An accepted offer appears on the People Dashboard.</p>'+link('Employer desk','employer')+'</section></div>'+
   '<div class="split" style="margin-top:1rem"><section class="card"><h2>Ethics &amp; transparency</h2><ul><li><strong>Hide:</strong> names, schools, photos, age, addresses, and contact information from initial comparison.</li><li><strong>Keep:</strong> job-relevant skills, projects and justified qualifications.</li><li><strong>Review:</strong> free text and credentials that may identify a person or reveal irrelevant information.</li></ul><p>A rights-based perspective supports consent and control. A Kantian duty to treat people as ends supports review and explanations. Test those commitments by changing only the identity cues in two otherwise equivalent CVs.</p><p><a href="https://github.com/KatiaUribe23/candidAIte/blob/main/docs/cv-screening-policy.md">Evidence and CV screening policy</a></p></section>'+
-  '<section class="card"><h2>Rules, scores, and AI</h2><p>Employer fit is the percentage of essential skills demonstrated. Candidate fit assigns half the score to the chosen modality and half to the salary minimum. Mutual fit is their geometric mean. Missing skills are explained and no score rejects a candidate.</p><p>The wording audit uses four explicit rules and a separate local text classifier trained on fictional examples. On supported Chrome devices, the optional Gemini Nano action analyzes the built-in fictional vacancy. Private documents, applicant data, and scores are outside that AI action.</p><p>Session data clears on reload. The prototype has no real job submissions or hiring actions.</p></section></div>';
+  '<section class="card"><h2>Rules, scores, and AI</h2><p>Employer fit is the percentage of essential skills demonstrated. Candidate fit assigns half the score to the chosen modality and half to the salary minimum. Mutual fit is their geometric mean. Fit bands are red below 50%, yellow at 50–84%, and green at 85–100%. Missing skills are explained and no score rejects a candidate.</p><p>The wording audit uses four explicit rules and a separate local text classifier trained on fictional examples. On supported Chrome devices, the optional Gemini Nano action analyzes the built-in fictional vacancy. Private documents, applicant data, and scores are outside that AI action.</p><p>Session data clears on reload. The prototype has no real job submissions or hiring actions.</p></section></div>';
 }
 function render() {
   const [area,id]=(location.hash.slice(1)||'jobs').split('/');
-  const pages={jobs:explore,companies:companyPage,company:()=>companyPage(id),job:()=>jobPage(id),candidate:candidatePage,journey:employeeJourney,employer:employerPage,people:peopleDashboard,guide};
+  const pages={jobs:explore,companies:companyPage,company:()=>companyPage(id),job:()=>jobPage(id),candidate:candidatePage,journey:employeeJourney,community:communityPage,employer:employerPage,people:peopleDashboard,guide};
   main.innerHTML=(pages[area]||explore)();
   const navArea=area==='company'?'companies':area==='job'?'jobs':area==='journey'?'candidate':area==='people'?'employer':area;
   document.querySelectorAll('header nav a').forEach(anchor=>anchor.hash==='#'+navArea?anchor.setAttribute('aria-current','page'):anchor.removeAttribute('aria-current'));
@@ -252,6 +337,9 @@ async function runAI() {
   } finally {session?.destroy();}
 }
 main.addEventListener('input',event=>{
+  if(event.target.id==='communitySearch'||event.target.id==='communitySort'){
+    communityFilters[event.target.id==='communitySearch'?'search':'sort']=event.target.value;return refreshCommunity();
+  }
   if(event.target.id==='search') opportunityFilters.search=event.target.value;
   else if(event.target.id==='modeFilter') opportunityFilters.mode=event.target.value;
   else return;
@@ -264,6 +352,11 @@ main.addEventListener('change',async event=>{
     selected=profiles.find(item=>item.id===value)||null;
     draft=selected?{...(approved[selected.id]||selected)}:{skills:extractSkills(privateText),evidence:'',mode:'Any',minimum:0};
     return render();
+  }
+  if(event.target.dataset.alert&&selected){
+    const key=event.target.dataset.alert;
+    alertPreferences.set(selected.id,{...alertSettings(selected.id),[key]:event.target.checked});
+    return setStatus('Notification preferences updated.');
   }
   if(id==='postingType'){
     const project=value==='Project';
@@ -307,6 +400,15 @@ main.addEventListener('submit',event=>{
     workPreferences.set(preferenceKey(),{interest:field('interest').trim(),availability:field('availability'),hours:field('hours'),engagement:field('engagementPreference')});
     render();setStatus(selected?'Fictional profile approved.':'Private review saved in this tab.');
   }
+  if(event.target.id==='communityForm'){
+    const title=field('communityTitle').trim(), description=field('communityDescription').trim(), skills=skillsOf(field('communitySkills'));
+    if(!title||!description||!skills.length)return setStatus('Add a title, description, and at least one skill.');
+    const id=peerPosts.length+1;
+    peerPosts.unshift({id:'peer-'+id,author:'Peer '+String(300+id),kind:field('communityKind'),title,description,skills,commitment:field('communityCommitment').trim()});
+    Object.assign(communityFilters,{kind:'All',search:'',sort:'Recent'});
+    render();document.querySelector('#communityPosts h2')?.scrollIntoView({block:'nearest'});
+    return setStatus('Anonymous call published for this session.');
+  }
   if(event.target.id==='vacancyForm'){
     const skills=skillsOf(field('requirements'));
     if(!skills.length||!field('title').trim()||!field('desc').trim()||(field('postingType')==='Project'&&(!field('duration').trim()||!field('deliverable').trim()))) return setStatus('Complete the publication details and add at least one essential skill.');
@@ -321,6 +423,21 @@ main.addEventListener('click',event=>{
   const control=event.target.closest('button[data-action]');
   if(!control)return;
   const {action,value}=control.dataset;
+  if(action==='community-kind'){communityFilters.kind=value;return refreshCommunity();}
+  if(action==='community-save'){
+    if(savedOpportunities.has(value))savedOpportunities.delete(value);else savedOpportunities.add(value);
+    return refreshCommunity(action,value);
+  }
+  if(action==='peer-interest'){
+    const key=participantKey(), list=interested.get(key)||new Set();
+    if(list.has(value))list.delete(value);else list.add(value);
+    interested.set(key,list);refreshCommunity(action,value);
+    return setStatus(list.has(value)?'Interest saved in this demo.':'Interest withdrawn.');
+  }
+  if(action==='read-alerts'&&selected){
+    for(const item of inboxes.get(selected.id)||[])item.read=true;
+    render();return setStatus('Notifications marked as read.');
+  }
   if(action==='employee-example'){
     fileGeneration++;selected=profiles.find(profile=>profile.id==='C-061');
     draft={...(approved[selected.id]||selected)};render();return setStatus('Showing the active employee example.');
@@ -340,12 +457,13 @@ main.addEventListener('click',event=>{
   }
   if(action==='apply'){
     if(!selected||!approved[selected.id]||!jobFor(value)||applications.some(item=>item.job===value&&item.profile===selected.id))return;
-    applications.push({job:value,profile:selected.id,status:'Submitted'});render();return setStatus('Demo application submitted.');
+    const item={job:value,profile:selected.id,status:'Submitted'};
+    applications.push(item);notifyApplicant(item,'status','Application submitted.');render();return setStatus('Demo application submitted.');
   }
   if(action==='accept'){
     const item=applications.find(item=>item.job===value&&item.profile===selected?.id&&item.status==='Offer sent');
     if(!item)return;
-    item.status='Accepted';engagements.push({job:value,profile:item.profile,completed:[]});
+    item.status='Accepted';notifyApplicant(item,'status','Offer accepted. Your onboarding is ready.');engagements.push({job:value,profile:item.profile,completed:[]});
     workforceCompany=jobFor(value).company;
     if(location.hash==='#journey')render();else location.hash='journey';
     return setStatus('Demo offer accepted. Your onboarding is ready.');
@@ -353,11 +471,11 @@ main.addEventListener('click',event=>{
   if(action==='offer'){
     const item=applications.find(item=>item.job===activeVacancy&&item.profile===value&&approved[value]&&item.status==='Under review');
     if(!item)return;
-    item.status='Offer sent';render();return setStatus('Demo offer sent.');
+    item.status='Offer sent';notifyApplicant(item,'offer','New offer received. Open Employee Journey to review it.');render();return setStatus('Demo offer sent.');
   }
   if(action==='review'){
     const item=applications.find(item=>item.job===activeVacancy&&item.profile===value&&approved[value]&&item.status==='Submitted');
-    if(item)item.status='Under review';
+    if(item){item.status='Under review';notifyApplicant(item,'status','Application is under review.');}
     render();return setStatus('Application status updated.');
   }
   if(action==='ai')return runAI();

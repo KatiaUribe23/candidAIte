@@ -36,3 +36,12 @@ Start with an employer-sponsored pilot using agreed, job-relevant criteria. Cand
 Proposed functions: Product & Research, Engineering, Design & Accessibility, and Business & Partnerships. The team can assign actual owners based on its membership. The [project journal](../JOURNAL.md) records work and credits. Attach the original brainstorming board, the team's actual role assignments, and meeting photos or screenshots from the team. These are team evidence and should be supplied from the actual project process.
 
 Suggested brainstorming board to complete with the team: unequal access to hiring, barriers to accessible internships, and opaque job requirements. For each idea, list who is affected, where AI could help, and a foreseeable ethical harm. Mark which idea the team chose and why.
+
+
+## Community feed and notifications
+
+Community Feed includes company job and project posts plus anonymous participant project calls and communities. Open **Create an anonymous call** to add fictitious details, skills and time commitment. Save a post or register interest within the session. With an approved fictional profile, **Best skill overlap** ranks posts by the percentage of listed skills present in that profile. This is a discovery aid. Use the job or project detail for employer fit, candidate fit, and mutual fit.
+
+The fit bars pair color with labels. Low fit is below 50%, medium is 50–84%, high is 85–100%, and 100% is marked as a perfect score against the current criteria. The recommendations list jobs and projects separately.
+
+Candidate Desk and Employee Journey show in-app application notifications. Each fictional persona can choose whether to receive status updates or new offers and can mark notifications as read. The feed and notifications are browser-tab simulations.

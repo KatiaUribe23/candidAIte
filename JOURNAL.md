@@ -95,3 +95,9 @@ Chrome checks covered search, filters, saving, project publishing, the complete 
 Katia requested more descriptive opportunity pages, fuller demo fields, and direct links to the employer and employee demos. Codex expanded the ten sample postings with responsibilities, minimum requirements, preferred experience, benefits or project support, selection steps, schedules, and team details. Employers can fill those fields for new posts. The employee demo keeps work interests, availability, weekly hours, and engagement preferences private. The people dashboard displays the team and work setup from the posting.
 
 Static checks confirmed the detail fields on all ten postings. Chrome exercised a detailed project publication, employee preferences and their exclusion from the employer view, the offer workflow, onboarding, and the mobile feed.
+
+## November 28, 2026 — Fit indicators, application alerts, and community feed
+
+Katia requested color-coded compatibility, separate job and project suggestions, clearer posting categories, application notification controls, and an anonymous social feed. Codex added labeled fit meters, job and project recommendations, and an in-app inbox with separate controls for status changes and offers. The community feed combines fictional company postings with anonymous participant calls and communities. It supports publishing, saving, registering interest, filtering, and sorting by approved skill overlap.
+
+Chrome exercised low and perfect compatibility scores, separate recommendation sections, anonymous publication and interest, skill-overlap ranking, notification preferences and read state, and the existing project-to-onboarding workflow.
