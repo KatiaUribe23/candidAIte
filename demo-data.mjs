@@ -12,6 +12,69 @@ export const jobs = [
   {id:'j5',company:'field',title:'Frontend Developer',mode:'Remote',salary:32000,skills:['JavaScript','Accessibility','Git'],description:'Build accessible scheduling and coordination tools.'},
   {id:'j6',company:'canopy',title:'Sustainability Research Assistant',mode:'On-site',salary:22000,skills:['Excel','Technical writing','Data visualization'],description:'Build evidence summaries and maintain program data.'}
 ];
+// Projects use a monthly-equivalent stipend for the prototype's comparison.
+export const projects = [
+  {
+    "id": "p1",
+    "company": "orbit",
+    "title": "Robotic Gripper Test Sprint",
+    "mode": "Hybrid",
+    "salary": 24000,
+    "skills": [
+      "SolidWorks",
+      "Prototyping",
+      "Technical writing"
+    ],
+    "duration": "4 weeks",
+    "description": "Help our robotics team validate a compact gripper for a small assembly cell.",
+    "deliverable": "A CAD revision, a repeatable grip test, and a short report comparing two prototypes."
+  },
+  {
+    "id": "p2",
+    "company": "canopy",
+    "title": "Campus Energy Dashboard",
+    "mode": "Remote",
+    "salary": 28000,
+    "skills": [
+      "SQL",
+      "Python",
+      "Data visualization"
+    ],
+    "duration": "6 weeks",
+    "description": "Turn sample campus utility records into a dashboard for facilities teams.",
+    "deliverable": "A reproducible analysis, an interactive dashboard, and a handoff explaining the metrics."
+  },
+  {
+    "id": "p3",
+    "company": "harbor",
+    "title": "Accessible Booking Prototype",
+    "mode": "Hybrid",
+    "salary": 23000,
+    "skills": [
+      "Figma",
+      "Accessibility",
+      "User research"
+    ],
+    "duration": "4 weeks",
+    "description": "Prototype an appointment flow that works with keyboard navigation and screen readers.",
+    "deliverable": "A clickable prototype, two test scripts, and a summary of accessibility findings."
+  },
+  {
+    "id": "p4",
+    "company": "field",
+    "title": "Care Team Handoff Toolkit",
+    "mode": "Remote",
+    "salary": 30000,
+    "skills": [
+      "JavaScript",
+      "Accessibility",
+      "Git"
+    ],
+    "duration": "5 weeks",
+    "description": "Build a small browser tool for documenting fictional shift handoffs.",
+    "deliverable": "A deployed prototype with accessible forms, a README, and a tested handoff scenario."
+  }
+];
 export const profiles = [
   {id:'C-084',label:'Andrea Luna',path:'Robotics portfolio',skills:['SolidWorks','Prototyping','Technical writing'],evidence:'Built and tested two iterations of a robotic gripper and documented the results.',mode:'Hybrid',minimum:24000},
   {id:'C-127',label:'Alex Rivera',path:'Self-taught data analyst',skills:['SQL','Python','Data visualization','Excel'],evidence:'Analyzed public energy data and wrote a reproducible dashboard.',mode:'Remote',minimum:26000},

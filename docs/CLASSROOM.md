@@ -5,12 +5,12 @@ CandidAIte is a recruitment technology startup concept in the employment and HR 
 ## How to test the prototype
 
 1. Open Candidate Desk, select a fictional applicant, review their project evidence, and approve the profile. Repeat for another persona to populate comparison.
-2. Browse the Company Directory and open a role. Review the skill match, work modality, and salary breakdown. Submit a demo application.
-3. In Employer Desk, choose that role, compare approved anonymous profiles, and mark the application under review. Confirm the new status in Candidate Desk.
+2. Open the Opportunity Feed and choose Jobs or Projects. Preview a posting, save it for the current session, and open the detail page to apply. Project briefs include a timeline, expected deliverable, and monthly-equivalent stipend.
+3. In Employer Desk, select the role or project, compare approved anonymous profiles, mark the application under review, and send a demo offer. In Employee Journey, accept the offer and mark an onboarding milestone. In People Dashboard, select the company and confirm the new employee or project collaborator appears with their progress.
 4. Load the biased wording example. Review the four rule-based flags and the separate learned wording check. On a supported Chrome installation, compare those flags to the optional on-device model's suggestions.
 5. In Candidate Desk, open a local CV or paste text. Review or correct the skills in the private workspace. Clear the workspace when finished.
 
-Catalog edits, profile approvals, and demo applications reset on reload. Companies and candidates are fictional. Text-based PDF, DOCX, and plain text are handled in the browser. Scanned-only PDFs require pasted text. The demo does not publish or score private CV drafts. PDF.js and Mammoth are loaded from pinned package CDN URLs. Use the paste path when their downloads are unavailable.
+Catalog edits, profile approvals, and demo applications reset on reload. Companies and candidates are fictional. Text-based PDF, DOCX, and plain text are handled in the browser. Scanned-only PDFs require pasted text. The demo does not publish or score private CV drafts. Accepting an offer explicitly shares the fictional persona’s name with the demo company roster. Company switching is part of the simulation and does not represent production access controls. PDF.js and Mammoth are loaded from pinned package CDN URLs. Use the paste path when their downloads are unavailable.
 
 ## How decisions are supported
 

@@ -81,3 +81,11 @@ Chrome checks verified image loading, the four marks, the reduced-motion behavio
 Katia shared the presentation as a visual reference. Codex sampled the four brand colors from the branding slide and applied the palette, Montserrat headings, the highlighted AI wordmark, and the slogan to the English demo. The animated hero draws on the cover gradient and thin rule. Homepage and directory images and fictional employer marks remain in the experience.
 
 Chrome verified the locally served Montserrat font, branding, image loading, mobile layout, reduced motion, and the candidate-to-employer workflow.
+
+## November 28, 2026 — Opportunity feed and connected workplace demos
+
+Katia requested richer company publications covering job offers and specific projects, as well as separate employee and employer dashboards. Codex built a feed with six job offers and four project briefs, search and filters, a session-only saved list, and a preview panel. Employers can publish a fictional job or project. Project briefs include timelines, expected deliverables, and monthly-equivalent stipends.
+
+The employee journey now connects application, human review, offer, acceptance, and onboarding milestones. After acceptance, the fictional persona appears in the selected company’s people dashboard as an employee or project collaborator. The prototype starts with one active fictional employee as an example. Private CV drafts remain outside the application and team roster.
+
+Chrome checks covered search, filters, saving, project publishing, the complete project application and onboarding flow, roster switching, private TXT review, and mobile preview.
