@@ -2,6 +2,8 @@
 
 Beyond bias. Towards talent.
 
+**[Open the live CandidAIte demo](https://katiauribe23.github.io/candidAIte/)**
+
 CandidAIte is a skills-first recruiting concept and classroom prototype. Browse fictional companies and jobs, approve an anonymous fictional profile, apply, and review the application from the employer side.
 
 - [Release plan and workflow](docs/classroom-plan.md)
