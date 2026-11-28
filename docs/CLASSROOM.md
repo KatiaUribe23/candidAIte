@@ -48,8 +48,10 @@ Candidate Desk and Employee Journey show in-app application notifications. Each 
 
 ## Feed interactions and CandidAIte guide
 
-Select **Like** to react or **Comment** to open a post thread. Comments use fictional aliases. **Company news** filters the feed to expandable fictional updates. The chat uses rules to search the demo catalog and link to jobs, projects, communities, and application help. Chat messages, new comments, and reactions stay in the tab.
+Select **Like** to react or **Comment** to open a post thread. Comments use fictional aliases. **Company news** filters the feed to expandable fictional updates. The chat uses a local bilingual text classifier to route requests to catalog search, community search, and application help. Supported browsers can enable Gemini Nano for on-device routing. Both paths return links from the demo catalog. Chat messages, new comments, and reactions stay in the tab.
 
 ## Guided walkthroughs
 
 Interactive testing offers a 15-stop tour linking to the catalog, fit scores, community, company directory, candidate profile and private CV review, applications, employer audit, employee journey, roster, ethics guide, and chat. Two seven-scene automated players demonstrate the employee and employer flows with repeatable fictional snapshots, captions, chapter navigation, and a chat entry. See the README for entry links.
+
+Try “¿Qué proyectos de Python hay?”, “Busco una comunidad de accesibilidad”, or “How do I apply?”. **Enable Gemini Nano** checks browser and device support. The local agent stays available if Gemini cannot start or answer.

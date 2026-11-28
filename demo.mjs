@@ -1,4 +1,4 @@
-import {companyNews,createSocialState,startGuide} from './social-extras.mjs';
+import {companyNews,createSocialState,startGuide} from './social-extras.mjs?v=chat-agent';
 import {companies,jobs,projects,roleDetails,profiles,vocabulary,match,audit,extractSkills,normalize,learnedReview} from './demo-data.mjs';
 const main = document.querySelector('main');
 const notice = document.querySelector('#status');

@@ -133,3 +133,7 @@ Chrome verified the complete tour, playback and captions, the company identities
 ## November 28, 2026 — Guided tour button visibility
 
 Katia spotted an empty action next to Open this section. Codex updated the tour styles to honor the hidden attribute and versioned the stylesheet. The sample community and chat actions remain available in their respective steps.
+
+## November 28, 2026 — Bilingual catalog agent and chat access
+
+Katia reported trouble with chat and asked to integrate an AI agent. Codex added a small bilingual text model that routes questions to catalog and help functions, optional on-device Gemini Nano with validated tool selection, and a higher layer for the open chat. Chrome verified English and Spanish questions and the fallback. The browser reported Gemini as unavailable, so tool routing was also tested with a simulated Gemini response.

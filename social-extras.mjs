@@ -1,4 +1,4 @@
-import {normalize, match} from './demo-data.mjs';
+import {createCatalogAgent} from './catalog-agent.mjs?v=1';
 
 export const companyNews = [
   {id:'news-orbit',company:'orbit',title:'Orbit Works opens a prototype test bench',description:'The fictional robotics team is opening a dedicated bench for testing grippers, fixtures and sensors.',update:'The bench includes shared tools and weekday testing slots. The team will publish sample measurements so applicants can see how results are documented.',skills:[]},
@@ -35,42 +35,23 @@ export function createSocialState() {
 export function startGuide({getJobs,getPeers,getProfile}) {
   const toggle=document.querySelector('#guideToggle'), panel=document.querySelector('#guidePanel');
   const log=document.querySelector('#guideConversation'), input=document.querySelector('#guideQuestion');
-  const topicTerms=prompt=>normalize(prompt).match(/[a-z0-9+#]+/g)||[];
-  const excluded=new Set(['what','about','show','find','with','for','the','and','any','some','work','job','jobs','project','projects','roles','community','communities','skills','me','my','are','can','recommend','suggest','news','company','of','a','an','in','to','please','match','matches','best','fit','which','suit','available','good']);
-  const wordsOf=prompt=>topicTerms(prompt).filter(word=>!excluded.has(word));
-  const routes={
-    apply:{label:'Open Candidate Desk',url:'#candidate'},
-    journey:{label:'Open Employee Journey',url:'#journey'},
-    employer:{label:'Open Employer Desk',url:'#employer'},
-    community:{label:'Open Community Feed',url:'#community'},
-    jobs:{label:'Open Opportunities',url:'#jobs'}
-  };
-  function matchesQuery(text, terms){const tokens=new Set(topicTerms(text));return terms.every(term=>tokens.has(term));}
-  function answer(prompt) {
-    const query=normalize(prompt);
-    if(/\b(apply|application|applications|notification|notifications|offer)\b/.test(query))return ['Approve a fictional profile in Candidate Desk, then open an opportunity and submit a demo application. Check Candidate Desk or Employee Journey for status changes and offers.',[routes.apply,routes.journey]];
-    if(/\b(create|publish|post)\b/.test(query))return ['Create a community or post a project call from Community Feed using a demo alias. Use Employer Desk to publish a fictional company vacancy.',[routes.community,routes.employer]];
-    if(/\b(privacy|anonymous|cv|resume)\b/.test(query))return ['The demo keeps private CV review separate from matching. Feed comments use demo aliases and stay in this tab. Use fictional information in posts and messages.',[routes.apply,routes.community]];
-    if(/\b(news|updates)\b/.test(query))return ['Choose Company news in Community Feed for fictional updates from Orbit Works, Canopy Grid, and Harbor Studio.',[routes.community]];
-    const community=/\b(community|communities|group|groups)\b/.test(query);
-    const projects=/\b(project|projects|collaborate|collaborators)\b/.test(query);
-    const jobsOnly=/\b(job|jobs|vacancy|vacancies|role|roles)\b/.test(query);
-    if(community){
-      const found=getPeers().filter(post=>post.kind==='Community'&&matchesQuery([post.title,post.description,...post.skills].join(' '),wordsOf(prompt))).slice(0,3);
-      return found.length?['Try these fictional communities:',found.map(post=>({label:post.title,url:'#group/'+post.id}))]:['I did not find a community for that topic. Try Accessibility or browse all communities.',[routes.community]];
+  const engine=document.querySelector('#guideEngine'), enable=document.querySelector('#enableGuideAI');
+  const agent=createCatalogAgent({getJobs,getPeers,getProfile,onFallback:()=>{
+    engine.textContent='Local AI agent · Gemini response unavailable';
+    enable.hidden=false;enable.disabled=false;
+  }});
+  enable.addEventListener('click',async()=>{
+    enable.disabled=true;engine.textContent='Checking on-device Gemini…';
+    try{
+      if(await agent.enableGemini()){
+        engine.textContent='Gemini Nano · on-device agent';enable.hidden=true;return;
+      }
+      engine.textContent='Local AI agent · Gemini unavailable on this device';
+    }catch{
+      engine.textContent='Local AI agent · Gemini could not start';
     }
-    const profile=getProfile(), terms=wordsOf(prompt);
-    const list=getJobs().filter(item=>{
-      const allowed=projects===jobsOnly || (projects ? Boolean(item.duration) : !item.duration);
-      return allowed&&matchesQuery([item.title,item.description,item.mode,...item.skills].join(' '),terms);
-    });
-    if(profile)list.sort((a,b)=>(match(profile,b).mutual??-1)-(match(profile,a).mutual??-1));
-    if(list.length&&(projects||jobsOnly||terms.length&&list.length<getJobs().length)){
-      const peerCalls=projects?getPeers().filter(post=>post.kind==='Project'&&matchesQuery([post.title,post.description,...post.skills].join(' '),terms)): [];
-      return [profile?'Here are catalog results, ordered by fit for your approved fictional profile.':'Here are results from the fictional catalog.',[...list.slice(0,3).map(item=>({label:item.title,url:'#job/'+item.id})),...(peerCalls.length?[{label:'Explore peer project calls',url:'#community'}]:[])]];
-    }
-    return ['I can search the fictional catalog, point you to communities and company news, or explain the application process. Try “Python projects” or “How do I apply?”',[routes.jobs,routes.community]];
-  }
+    enable.disabled=false;
+  });
   function message(text, outgoing, links=[]) {
     const row=document.createElement('div');
     row.className='guide-message'+(outgoing?' outgoing':'');
@@ -82,10 +63,14 @@ export function startGuide({getJobs,getPeers,getProfile}) {
     }
     log.append(row);log.scrollTop=log.scrollHeight;
   }
+  let replies=Promise.resolve();
   function send(text){
     if(!text)return;
     message(text,true);
-    const [reply,links]=answer(text);message(reply,false,links);
+    replies=replies.then(async()=>{
+      const [reply,links]=await agent.respond(text);
+      message(reply,false,links);
+    }).catch(()=>message('Try again with a skill, a role, or “¿Cómo me postulo?”.',false));
   }
   function open(visible){
     panel.hidden=!visible;toggle.setAttribute('aria-expanded',String(visible));
@@ -97,5 +82,5 @@ export function startGuide({getJobs,getPeers,getProfile}) {
   panel.querySelector('form').addEventListener('submit',event=>{event.preventDefault();send(input.value.trim());input.value='';});
   for(const control of panel.querySelectorAll('button[data-prompt]'))control.addEventListener('click',()=>send(control.dataset.prompt));
   log.addEventListener('click',event=>{if(event.target.closest('a'))open(false);});
-  message('Hi! I can help you find demo opportunities or explain where to apply.',false);
+  message('Hi! Ask me in English or Spanish about jobs, projects, communities, or how to apply.',false);
 }
