@@ -104,7 +104,8 @@ function refreshOpportunities(focusAction,focusValue) {
 }
 function explore() {
   const {matches,preview}=opportunityPanels();
-  return '<section class="hero opportunity-hero"><div class="hero-content"><p class="hero-kicker">Beyond bias. Towards talent.</p><h1>Find work that <em>fits both sides.</em></h1><p>Explore job offers and project briefs from fictional teams. Find work by the skills you can show.</p><div class="actions"><a class="button secondary" href="#opportunitySearch">Explore opportunities</a>'+link('Company directory','companies')+'</div></div><div class="hero-media"><img src="./studio-team.webp" alt="Colleagues collaborating around a table in a design studio" fetchpriority="high"><a class="hero-guide" href="#guide">How the demo works</a></div></section>'+
+  const featured=allJobs[0];
+  return '<section class="hero opportunity-hero"><div class="hero-content"><p class="hero-kicker">Beyond bias. Towards talent.</p><h1>Find work that <em>fits both sides.</em></h1><p>Explore job offers and project briefs from fictional teams. Find work by the skills you can show.</p><div class="actions"><a class="button secondary" href="#opportunitySearch">Explore opportunities</a>'+link('See all flyers','community')+'</div></div><div class="hero-media featured-flyer">'+socialFlyer({...featured,kind:typeOf(featured),organization:true})+'<a class="featured-flyer-link" href="#job/'+safe(featured.id)+'">View featured job <span>· '+safe(featured.title)+'</span></a></div></section>'+
   '<section class="discovery" id="opportunitySearch" tabindex="-1"><div class="discovery-heading"><div><h2>Opportunity feed</h2><p>Job offers describe an employment role. Fixed-term projects specify a timeline and deliverable.</p></div><span class="demo">'+companies.length+' demo companies</span></div><div class="discovery-controls"><div class="feed-switch" aria-label="Opportunity type">'+['All','Job offer','Project','Saved'].map(kind=>button({All:'All opportunities','Job offer':'Jobs',Project:'Projects',Saved:'Saved'}[kind],'kind',kind,'aria-pressed="'+(kind===opportunityFilters.kind)+'"')).join('')+'</div><div class="feed-filters"><div><label for="search">Search by title, skill or company</label><input id="search" type="search" placeholder="Search opportunities" value="'+safe(opportunityFilters.search)+'"></div><div><label for="modeFilter">Work modality</label><select id="modeFilter">'+options(['All',...modes],opportunityFilters.mode)+'</select></div></div></div>'+
   '<div class="feed-layout"><section class="feed-results"><h3 id="jobCount" aria-live="polite">'+matches.length+' '+(opportunityFilters.kind==='All'?'open opportunities':'results')+'</h3><div id="results">'+(matches.map(opportunityPost).join('')||'<p class="result-empty">No postings match those filters.</p>')+'</div></section><section class="opportunity-preview" id="opportunityPreview" tabindex="-1" aria-label="Selected opportunity">'+opportunityPreview(preview)+'</section></div></section>';
 }
@@ -145,13 +146,19 @@ const flyerHeadlines={
   'peer-2':['DESIGN FOR EVERYONE','Accessible Frontend Lab'],
   'peer-3':['FOLLOW THE DATA','Open Energy Data Circle']
 };
+const flyerLayouts={
+  j1:'cinema',j2:'blueprint',j3:'editorial',j4:'cover',j5:'ticket',j6:'editorial',
+  p1:'blueprint',p2:'cover',p3:'editorial',p4:'ticket',
+  'peer-1':'blueprint','peer-2':'circle','peer-3':'ticket'
+};
 function socialFlyer(post) {
   const organization=post.organization;
   const theme=organization?post.company:post.kind==='Community'?'circle':'makers';
+  const layout=flyerLayouts[post.id]||(post.kind==='Community'?'circle':post.kind==='Project'?'blueprint':'editorial');
   const category=post.kind==='Community'?'Community invitation':post.kind==='Project'?'Open project call':'Hiring announcement';
   const [headline,subtitle]=flyerHeadlines[post.id]||[post.title,post.skills.slice(0,2).join(' · ')];
   const details=organization?[post.mode,post.duration,companyFor(post.company).place]:[post.commitment||'Open to collaborators',...post.skills.slice(0,2)];
-  return '<div class="social-flyer flyer-'+safe(theme)+'" aria-hidden="true"><div class="flyer-content"><div class="flyer-top"><span>'+safe(organization?companyFor(post.company).name:post.author)+'</span><span>'+safe(category)+'</span></div><div class="flyer-title"><strong>'+safe(headline)+'</strong><span>'+safe(subtitle)+'</span></div><div class="flyer-bottom">'+details.filter(Boolean).map(detail=>'<span>'+safe(detail)+'</span>').join('')+'</div></div></div>';
+  return '<div class="social-flyer flyer-'+safe(theme)+' flyer-layout-'+layout+'" aria-hidden="true"><div class="flyer-art"></div><div class="flyer-content"><div class="flyer-top"><span>'+safe(organization?companyFor(post.company).name:post.author)+'</span><span>'+safe(category)+'</span></div><div class="flyer-title"><strong>'+safe(headline)+'</strong><span>'+safe(subtitle)+'</span></div><div class="flyer-bottom">'+details.filter(Boolean).map(detail=>'<span>'+safe(detail)+'</span>').join('')+'</div></div></div>';
 }
 function toggleSocial(map,id) {
   const viewer=participantKey(), values=map.get(viewer)||new Set();

@@ -301,3 +301,64 @@ footer strong { font-family: Montserrat, Gotham, system-ui, sans-serif; }
 .group-message p {margin:.2rem 0 0}
 @media(max-width:790px){.community-layout{grid-template-columns:1fr}.social-flyer{min-height:280px;aspect-ratio:auto}.flyer-content{min-height:280px}}
 @media(max-width:400px){.social-actions{padding-inline:.7rem}.social-actions .button,.social-actions button{padding:.35rem .55rem}.flyer-top{justify-content:flex-start}}
+
+
+/* Publication art directions */
+.featured-flyer {align-self:center;background:#102841}
+.featured-flyer .social-flyer {aspect-ratio:1.64;min-height:0}
+.featured-flyer .flyer-content {padding:clamp(1rem,2.5vw,1.65rem)}
+.featured-flyer .flyer-title strong {font-size:clamp(1.65rem,3.55vw,2.95rem)}
+.featured-flyer-link {display:block;padding:.65rem .85rem;color:white;background:#0d162a;font-weight:750;text-decoration:none}
+.featured-flyer-link span {font-weight:500;color:#c9e9fc}
+.featured-flyer-link:hover {text-decoration:underline}
+.flyer-art {display:none}
+.flyer-layout-blueprint {aspect-ratio:1.8;background-color:#102838;background-image:linear-gradient(#a8dcdf18 1px,transparent 1px),linear-gradient(90deg,#a8dcdf18 1px,transparent 1px);background-size:24px 24px;--flyer-accent:#b9f5bf}
+.flyer-layout-blueprint::before {background:linear-gradient(90deg,#102838 8%,#10283899 41%,transparent 78%)}
+.flyer-layout-blueprint::after {display:none}
+.flyer-layout-blueprint .flyer-art {display:block;position:absolute;z-index:-1;width:34%;aspect-ratio:1;right:7%;top:21%;border:1px solid #84e1cf;border-radius:50%;box-shadow:0 0 0 13px #84e1cf2e,0 0 0 30px #84e1cf16;background:repeating-conic-gradient(#80e0cd44 0deg 12deg,transparent 12deg 34deg)}
+.flyer-layout-blueprint .flyer-title {max-width:69%}
+.flyer-layout-blueprint .flyer-title strong {font-size:clamp(1.65rem,3.7vw,3.05rem);letter-spacing:-.025em}
+.flyer-layout-blueprint .flyer-top {border-bottom-style:dashed}
+.flyer-layout-editorial {color:#122840;background:#f4f3e6;--flyer-accent:#18594e;aspect-ratio:1.54}
+.flyer-layout-editorial::before {inset:0 0 0 62%;opacity:1;background:linear-gradient(#15413322,#15413377),url("./research-studio.webp") center / cover no-repeat}
+.flyer-layout-editorial::after {display:none}
+.flyer-layout-editorial .flyer-content {max-width:62%;padding-right:1rem}
+.flyer-layout-editorial .flyer-top {border-color:#768e7e;display:grid}
+.flyer-layout-editorial .flyer-title {max-width:100%}
+.flyer-layout-editorial .flyer-title strong {font-family:Georgia,serif;font-size:clamp(1.7rem,4vw,3.6rem);font-weight:700}
+.flyer-layout-editorial .flyer-bottom span {color:#143f3b;background:#e3eadc;border-color:#a3bdb1}
+.flyer-layout-cover {aspect-ratio:1.32;background:#18385e;--flyer-accent:#e8f2ff}
+.flyer-layout-cover::before {background:linear-gradient(180deg,#10132b55 0%,#10132b44 27%,#182038f5 78%),url("./studio-team.webp") center 31% / cover no-repeat}
+.flyer-layout-cover::after {display:none}
+.flyer-layout-cover .flyer-content {justify-content:flex-end}
+.flyer-layout-cover .flyer-top {position:absolute;top:1.45rem;left:1.45rem;right:1.45rem;border-bottom:none;text-shadow:0 1px 4px black}
+.flyer-layout-cover .flyer-title {border-left:5px solid #93d8dc;padding-left:.75rem;max-width:100%}
+.flyer-layout-circle {aspect-ratio:1.22;text-align:center;background:linear-gradient(142deg,#201d54,#4b458f 59%,#5a70a5);--flyer-accent:#e3d4ff}
+.flyer-layout-circle::before {background:repeating-radial-gradient(circle at 50% 57%,transparent 0 33px,#d3cdff3b 34px 35px)}
+.flyer-layout-circle::after {display:none}
+.flyer-layout-circle .flyer-content {align-items:center}
+.flyer-layout-circle .flyer-top {width:100%;border-color:#cec2f58a}
+.flyer-layout-circle .flyer-title {background:#21194bc7;border:1px solid #c1acfb71;border-radius:110px;padding:1.25rem 1.4rem}
+.flyer-layout-circle .flyer-bottom {justify-content:center}
+.flyer-layout-ticket {color:#511e1c;background:linear-gradient(100deg,#ffd5bb 0 73%,#702f39 73%);--flyer-accent:#63232d;aspect-ratio:1.77}
+.flyer-layout-ticket::before {inset:7% 29% 7% 4%;border:1px dashed #6c3437;background:none}
+.flyer-layout-ticket::after {inset:15% 8% 15% auto;width:8%;border:0;border-radius:0;box-shadow:none;transform:none;background:repeating-linear-gradient(180deg,#ffdec5 0 3px,transparent 3px 7px,#ffdec5 7px 9px,transparent 9px 12px)}
+.flyer-layout-ticket .flyer-content {max-width:72%}
+.flyer-layout-ticket .flyer-top {border-color:#965451;display:grid}
+.flyer-layout-ticket .flyer-title {max-width:100%}
+.flyer-layout-ticket .flyer-title strong {font-family:Impact,'Arial Narrow',system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+.flyer-layout-ticket .flyer-bottom span {color:#552828;background:#fff0d7;border-color:#af7a72}
+@media(max-width:790px){
+  .opportunity-hero .featured-flyer {height:auto}
+  .featured-flyer .flyer-content {min-height:190px}
+  .flyer-layout-editorial .flyer-content,.flyer-layout-ticket .flyer-content {max-width:76%}
+  .flyer-layout-editorial::before {left:76%}
+  .flyer-layout-ticket {background:linear-gradient(100deg,#ffd5bb 0 77%,#702f39 77%)}
+  .flyer-layout-ticket::before {right:24%}
+  .flyer-layout-ticket::after {right:5%}
+}
+
+@media(max-width:790px){
+  .community-layout {grid-template-columns:minmax(0,1fr)}
+  .community-layout .social-flyer {aspect-ratio:auto;min-width:0}
+}
