@@ -362,3 +362,38 @@ footer strong { font-family: Montserrat, Gotham, system-ui, sans-serif; }
   .community-layout {grid-template-columns:minmax(0,1fr)}
   .community-layout .social-flyer {aspect-ratio:auto;min-width:0}
 }
+
+
+/* Original CandidAIte artwork and discovery entry point */
+.visual-hero { display:block; min-height:500px; padding:clamp(2.3rem,6vw,5.4rem); background:#081525; border-color:#223a56; margin-bottom:1.25rem; }
+.visual-hero::before { inset:0; animation:none; background:linear-gradient(90deg,#081525 2%,#081525ef 31%,#08152574 63%,#0815251e),url("./candidAIte-hero.webp") 66% 50% / cover no-repeat; }
+.visual-hero::after { content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 85% 31%,#3e9bd226,transparent 43%);animation:visual-light 4s ease-out both; }
+@keyframes visual-light { from {opacity:0} to {opacity:1} }
+.visual-hero .hero-content { max-width:740px; }
+.visual-hero .hero-content::before { display:none; }
+.visual-hero .hero-kicker { color:#9eddf8; }
+.visual-hero h1 { font-size:clamp(3rem,6.1vw,5.7rem); max-width:13ch; text-wrap:balance; }
+.visual-hero h1 em { color:#9ddcfc; }
+.visual-hero p { max-width:39ch; font-size:1.08rem; }
+.visual-hero .hero-kicker { font-size:.85rem; }
+.hero-search { margin-top:1.35rem; max-width:455px; }
+.hero-search label { color:#eff6ff; font-size:.91rem; margin-bottom:.38rem; }
+.hero-search > div { display:flex; gap:.35rem; align-items:stretch; background:white; border-radius:12px; padding:.3rem; }
+.hero-search input { border:0; min-width:0; color:#172940; border-radius:8px; padding:.62rem; }
+.hero-search button { flex:none; }
+.hero-topics { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.75rem; }
+.hero-topics button { color:#f0f9ff; background:#163451b5; border-color:#9ec6eb80; padding:.29rem .65rem; font-size:.87rem; }
+.hero-topics button:hover { background:#214b76; color:white; }
+.home-spotlight { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.87fr); gap:clamp(1rem,4vw,3.2rem); align-items:center; padding:clamp(1rem,3vw,2.2rem); background:#e8f1f7; border:1px solid var(--line); border-radius:18px; margin-bottom:1.25rem; }
+.home-spotlight h2 { font-size:clamp(1.5rem,3.2vw,2.4rem); max-width:19ch; }
+.home-spotlight p { max-width:46ch; color:var(--muted); }
+.home-spotlight .featured-flyer { min-height:0; }
+.home-spotlight .featured-flyer .flyer-title strong { font-size:clamp(1.5rem,3.2vw,2.45rem); }
+@media(max-width:790px){
+  .visual-hero { min-height:0; padding:2rem 1.3rem; }
+  .visual-hero::before { background:linear-gradient(90deg,#081525f6,#081525b3 67%,#08152561),url("./candidAIte-hero.webp") 61% 50% / cover no-repeat; }
+  .visual-hero h1 { font-size:clamp(2.65rem,9vw,4.1rem); }
+  .home-spotlight { grid-template-columns:minmax(0,1fr); }
+  .home-spotlight .featured-flyer { height:auto; }
+}
+@media(prefers-reduced-motion:reduce){.visual-hero::after{animation:none}}
