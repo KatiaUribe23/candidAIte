@@ -462,3 +462,80 @@ main:has(.social-masthead) {max-width:1800px;padding-inline:clamp(.85rem,2.6vw,2
 @media(max-width:1050px){.social-layout{grid-template-columns:minmax(0,1.9fr) minmax(190px,.8fr)}.social-layout .community-rail{display:none}}
 @media(max-width:710px){.social-layout{grid-template-columns:minmax(0,1fr)}.social-layout .community-aside{position:static}.social-masthead{min-height:0;flex-direction:column;align-items:flex-start}.social-masthead::after{top:-33%}}
 @media(prefers-reduced-motion:reduce){body::before,.social-masthead::before{animation:none}}
+
+
+/* Non-modal onboarding keeps the surrounding demo interactive. */
+#tourLaunch {white-space:nowrap;padding:.48rem .7rem;font-size:.87rem}
+.tour-welcome,.tour-panel {position:fixed;z-index:7;width:min(360px,calc(100vw - 1.5rem));background:#f8fbfc;border:1px solid #a6c4da;border-radius:15px;box-shadow:0 13px 42px #0d162a40}
+.tour-welcome {left:clamp(.7rem,2vw,1.35rem);bottom:1.1rem;padding:1rem}
+.tour-welcome h2,.tour-copy h2 {font-size:1.23rem;margin-bottom:.45rem}
+.tour-welcome p,.tour-copy p {margin-bottom:.6rem;color:#364b62}
+.tour-panel {top:clamp(.7rem,3vh,1.45rem);right:clamp(.7rem,2vw,1.35rem);max-height:calc(100dvh - 5.5rem);overflow:auto}
+.tour-panel header {background:linear-gradient(116deg,#102945,#184683);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem .85rem}
+.tour-panel header p {margin:0;font-weight:720}
+.tour-panel header button {padding:.08rem .5rem;font-size:1.2rem}
+.tour-panel progress {display:block;width:100%;height:.45rem;accent-color:#3e9bd2}
+.tour-copy {padding:.8rem .85rem .5rem}
+.tour-copy h2 {scroll-margin-top:1rem}
+.tour-exercise {padding:.55rem .65rem;background:#e6f2fa;border-radius:7px}
+.tour-exercise strong {color:#16477a}
+.tour-controls {display:flex;justify-content:space-between;gap:.55rem;padding:.6rem .85rem;border-top:1px solid var(--line)}
+@media(max-width:490px){.tour-welcome{bottom:4.6rem}.tour-panel{top:.55rem;right:.55rem;max-height:calc(100dvh - 5rem)}}
+
+.tour-welcome-title{display:flex;align-items:center;gap:.55rem}.tour-welcome-title h2{margin:0}.tour-welcome-title img{width:54px;height:54px;object-fit:contain}.tour-panel header img{width:39px;height:39px;object-fit:contain}.tour-panel header p{flex:1}
+
+
+/* Animated headers across the CandidAIte workspaces. */
+main > :is(.page,.role-heading,.company-banner,.directory-intro,.community-header:not(.social-masthead)) {
+  --page-hue:#3e9bd2;
+  position:relative;isolation:isolate;overflow:hidden;margin:0 0 1.3rem;min-height:173px;padding:clamp(1.15rem,3.1vw,2.8rem);
+  border:1px solid #4976a1;border-radius:20px;background:#132f50;color:#fff;box-shadow:0 10px 25px #133e6127;
+}
+main > :is(.page,.role-heading,.company-banner,.directory-intro,.community-header:not(.social-masthead))::before {
+  content:"";position:absolute;z-index:-1;inset:-25%;pointer-events:none;background:radial-gradient(ellipse at 80% 15%,var(--page-hue),transparent 41%),radial-gradient(ellipse at 72% 95%,#2c80b48a,transparent 47%),linear-gradient(125deg,#0d162a 9%,#184683 61%,#24648b);
+  animation:community-tide 4.6s ease-in-out both;
+}
+main > :is(.page,.role-heading,.company-banner,.directory-intro,.community-header:not(.social-masthead))::after {
+  content:"";position:absolute;z-index:-1;right:-9%;top:-120%;width:47%;aspect-ratio:1;border:1px solid #d5f2ff69;border-radius:39%;transform:rotate(-24deg);box-shadow:0 0 0 22px #caecff20,0 0 0 46px #caecff13;pointer-events:none;
+}
+main > :is(.page,.role-heading,.company-banner,.directory-intro,.community-header:not(.social-masthead)) :is(h1,p),
+main > .page :is(h1,p) {color:#fff}
+main > :is(.page,.role-heading,.company-banner,.directory-intro,.community-header:not(.social-masthead)) .page {padding:0}
+main > .directory-intro {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:1rem}
+main > .directory-intro > div {padding:0}
+main > .directory-intro img {border-radius:12px;max-height:175px;min-height:0}
+main > .role-heading .post-kind {justify-self:end}
+.visual-hero::after{animation:visual-glow-drift 4.6s ease-out both}
+@keyframes visual-glow-drift{from{opacity:.16;transform:translate(-4%,2%)}to{opacity:1;transform:translate(3%,-1%)}}
+#guideToggle {display:flex;align-items:center;gap:.35rem;padding:.3rem .65rem .3rem .35rem}
+#guideToggle img,.guide-panel .guide-mascot {width:39px;height:39px;object-fit:contain;flex:none;transform-origin:50% 90%}
+.guide-panel header > div {flex:1}
+.guide-widget:hover #guideToggle img,.guide-panel:not([hidden]) .guide-mascot {animation:mascot-hop .62s ease-out both}
+@keyframes mascot-hop{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-6px) rotate(-9deg)}68%{transform:translateY(-2px) rotate(7deg)}}
+.company-identity {display:flex;align-items:center;gap:.75rem;padding:.45rem 0}
+.company-wordmark {font:800 1.38rem Montserrat,system-ui,sans-serif;letter-spacing:-.04em}
+.company-banner .company-wordmark {font-size:1.7rem}
+.company-banner .company-identity .company-mark {width:59px;height:59px}
+.company-banner .company-identity+h1 {margin-top:.3rem}
+.company-identity-mark {font-size:.83rem;font-weight:680;letter-spacing:.055em}
+.company-cover {min-height:110px;color:var(--company-ink)}
+.banner-orbit {--company-ink:#112f6a}
+.banner-canopy {--company-ink:#124e3b}
+.banner-harbor {--company-ink:#4d317e}
+.banner-field {--company-ink:#83312b}
+main > .company-banner.banner-orbit {--page-hue:#518df2}
+main > .company-banner.banner-canopy {--page-hue:#47b983}
+main > .company-banner.banner-harbor {--page-hue:#947cdf}
+main > .company-banner.banner-field {--page-hue:#df887e}
+.company-flyer-brand {display:flex;align-items:center;gap:.5rem}
+.company-flyer-brand .company-mark {width:31px;height:31px;border-radius:7px}
+.company-flyer-brand .company-mark i {scale:.72}
+@media(max-width:640px){
+  main > .directory-intro {grid-template-columns:minmax(0,1fr)}
+  main > .directory-intro img {height:130px}
+  main > .role-heading {min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  main > :is(.page,.role-heading,.company-banner,.directory-intro,.community-header:not(.social-masthead))::before,.visual-hero::after,
+  .guide-widget:hover #guideToggle img,.guide-panel:not([hidden]) .guide-mascot{animation:none}
+}

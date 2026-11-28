@@ -125,10 +125,19 @@ function explore() {
   '<section class="discovery" id="opportunitySearch" tabindex="-1"><div class="discovery-heading"><div><h2>Opportunity feed</h2><p>Job offers describe an employment role. Fixed-term projects specify a timeline and deliverable.</p></div><span class="demo">'+companies.length+' demo companies</span></div><div class="discovery-controls"><div class="feed-switch" aria-label="Opportunity type">'+['All','Job offer','Project','Saved'].map(kind=>button({All:'All opportunities','Job offer':'Jobs',Project:'Projects',Saved:'Saved'}[kind],'kind',kind,'aria-pressed="'+(kind===opportunityFilters.kind)+'"')).join('')+'</div><div class="feed-filters"><div><label for="search">Search by title, skill or company</label><input id="search" type="search" placeholder="Search opportunities" value="'+safe(opportunityFilters.search)+'"></div><div><label for="modeFilter">Work modality</label><select id="modeFilter">'+options(['All',...modes],opportunityFilters.mode)+'</select></div></div></div>'+
   '<div class="feed-layout"><section class="feed-results"><h3 id="jobCount" aria-live="polite">'+matches.length+' '+(opportunityFilters.kind==='All'?'open opportunities':'results')+'</h3><div id="results">'+(matches.map(opportunityPost).join('')||'<p class="result-empty">No postings match those filters.</p>')+'</div></section><section class="opportunity-preview" id="opportunityPreview" tabindex="-1" aria-label="Selected opportunity">'+opportunityPreview(preview)+'</section></div></section>';
 }
+const companyIdents={
+  orbit:'Robotics · Built to move',
+  canopy:'Climate technology · Energy in focus',
+  harbor:'Product design · Make room for everyone',
+  field:'Health technology · Care in sync'
+};
+function companyIdentity(company) {
+  return '<div class="company-identity">'+companyMark(company)+'<div><div class="company-wordmark">'+safe(company.name)+'</div><div class="company-identity-mark">'+safe(companyIdents[company.id])+'</div></div></div>';
+}
 function companyPage(id) {
   const company=companyFor(id);
-  if (company) return '<section class="company-banner banner-'+safe(company.id)+'">'+companyMark(company)+heading(company.name,company.description)+tags([company.sector,company.place,'Fictional company'])+'</section><div class="cards">'+allJobs.filter(job=>job.company===id).map(job=>jobCard(job)).join('')+'</div>';
-  return '<section class="directory-intro"><div>'+heading('Company directory','Explore fictional employers and the roles they offer.')+'</div><img src="./research-studio.webp" alt="A bright research studio with desks and tall windows"></section><div class="cards company-grid">'+companies.map(item=>'<article class="card company-card banner-'+safe(item.id)+'"><div class="company-cover">'+companyMark(item)+'</div><div class="company-body"><h2>'+safe(item.name)+'</h2>'+tags([item.sector,item.place])+'<p>'+safe(item.description)+'</p>'+link('Company profile','company/'+item.id)+'</div></article>').join('')+'</div>';
+  if (company) return '<section class="company-banner banner-'+safe(company.id)+'">'+companyIdentity(company)+heading(company.name,company.description)+tags([company.sector,company.place,'Fictional company'])+'</section><div class="cards">'+allJobs.filter(job=>job.company===id).map(job=>jobCard(job)).join('')+'</div>';
+  return '<section class="directory-intro"><div>'+heading('Company directory','Explore fictional employers and the roles they offer.')+'</div><img src="./research-studio.webp" alt="A bright research studio with desks and tall windows"></section><div class="cards company-grid">'+companies.map(item=>'<article class="card company-card banner-'+safe(item.id)+'"><div class="company-cover">'+companyIdentity(item)+'</div><div class="company-body"><h2>'+safe(item.name)+'</h2>'+tags([item.sector,item.place])+'<p>'+safe(item.description)+'</p>'+link('Company profile','company/'+item.id)+'</div></article>').join('')+'</div>';
 }
 const peerPosts = [
   {id:'peer-1', author:'Peer 104',kind:'Project',title:'Build a low-cost greenhouse monitor',description:'Looking for collaborators to prototype an open-source humidity monitor. We will document wiring, thresholds, and the test procedure.',skills:['Arduino','Python','Prototyping'],commitment:'4 weeks · 3 hours/week'},
@@ -174,7 +183,7 @@ function socialFlyer(post) {
   const category=post.kind==='Community'?'Community invitation':post.kind==='Project'?'Open project call':'Hiring announcement';
   const [headline,subtitle]=flyerHeadlines[post.id]||[post.title,post.skills.slice(0,2).join(' · ')];
   const details=organization?[post.mode,post.duration,companyFor(post.company).place]:[post.commitment||'Open to collaborators',...post.skills.slice(0,2)];
-  return '<div class="social-flyer flyer-'+safe(theme)+' flyer-layout-'+layout+'" aria-hidden="true"><div class="flyer-art"></div><div class="flyer-content"><div class="flyer-top"><span>'+safe(organization?companyFor(post.company).name:post.author)+'</span><span>'+safe(category)+'</span></div><div class="flyer-title"><strong>'+safe(headline)+'</strong><span>'+safe(subtitle)+'</span></div><div class="flyer-bottom">'+details.filter(Boolean).map(detail=>'<span>'+safe(detail)+'</span>').join('')+'</div></div></div>';
+  return '<div class="social-flyer flyer-'+safe(theme)+' flyer-layout-'+layout+'" aria-hidden="true"><div class="flyer-art"></div><div class="flyer-content"><div class="flyer-top">'+(organization?'<span class="company-flyer-brand">'+companyMark(companyFor(post.company))+safe(companyFor(post.company).name)+'</span>':'<span>'+safe(post.author)+'</span>')+'<span>'+safe(category)+'</span></div><div class="flyer-title"><strong>'+safe(headline)+'</strong><span>'+safe(subtitle)+'</span></div><div class="flyer-bottom">'+details.filter(Boolean).map(detail=>'<span>'+safe(detail)+'</span>').join('')+'</div></div></div>';
 }
 function toggleSocial(map,id) {
   const viewer=participantKey(), values=map.get(viewer)||new Set();
@@ -609,3 +618,39 @@ window.addEventListener('hashchange',()=>{
 });
 render();
 startGuide({getJobs:()=>allJobs,getPeers:()=>peerPosts,getProfile:()=>selected&&approved[selected.id]});
+
+
+// The automated player uses isolated, repeatable fictional scenes in its frame.
+if(window.parent!==window&&new URLSearchParams(location.search).get('showcase')==='1'){
+  window.candidAIteOpenGuide=()=>{
+    const button=document.querySelector('#guideToggle');
+    if(button.getAttribute('aria-expanded')==='false')button.click();
+  };
+  window.candidAIteShowcase=scene=>{
+    selected=profiles[0];
+    draft={...selected};
+    for(const id of Object.keys(approved))delete approved[id];
+    if(scene.approved){
+      for(const {id,skills,evidence,mode,minimum} of profiles.slice(0,3))approved[id]={id,skills,evidence,mode,minimum};
+    }
+    applications.length=0;
+    inboxes.clear();
+    engagements.splice(0,engagements.length,{job:'j2',profile:'C-061',completed:['Welcome briefing']});
+    if(scene.status){
+      const application={job:'j1',profile:selected.id,status:scene.status};
+      applications.push(application);
+      if(scene.status==='Under review')notifyApplicant(application,'status','Application is under review.');
+      if(scene.status==='Offer sent')notifyApplicant(application,'offer','New offer received. Open Employee Journey to review it.');
+      if(scene.status==='Accepted')engagements.push({job:'j1',profile:selected.id,completed:['Welcome briefing']});
+    }
+    activeVacancy='j1';workforceCompany='orbit';
+    auditText=scene.audit?'We are looking for applicants from a prestigious university.':'';auditInput=auditText;latestAudit=audit(auditInput);
+    history.replaceState(null,'','#'+scene.route);
+    render();
+    const chat=document.querySelector('#guideToggle');
+    if(scene.chat)window.candidAIteOpenGuide();
+    else if(chat.getAttribute('aria-expanded')==='true')chat.click();
+    if(scene.target)document.querySelector(scene.target)?.scrollIntoView({block:'start',behavior:'instant'});
+    else window.scrollTo({top:0,behavior:'instant'});
+  };
+}
