@@ -89,3 +89,9 @@ Katia requested richer company publications covering job offers and specific pro
 The employee journey now connects application, human review, offer, acceptance, and onboarding milestones. After acceptance, the fictional persona appears in the selected company’s people dashboard as an employee or project collaborator. The prototype starts with one active fictional employee as an example. Private CV drafts remain outside the application and team roster.
 
 Chrome checks covered search, filters, saving, project publishing, the complete project application and onboarding flow, roster switching, private TXT review, and mobile preview.
+
+## November 28, 2026 — Detailed roles and demo entry points
+
+Katia requested more descriptive opportunity pages, fuller demo fields, and direct links to the employer and employee demos. Codex expanded the ten sample postings with responsibilities, minimum requirements, preferred experience, benefits or project support, selection steps, schedules, and team details. Employers can fill those fields for new posts. The employee demo keeps work interests, availability, weekly hours, and engagement preferences private. The people dashboard displays the team and work setup from the posting.
+
+Static checks confirmed the detail fields on all ten postings. Chrome exercised a detailed project publication, employee preferences and their exclusion from the employer view, the offer workflow, onboarding, and the mobile feed.

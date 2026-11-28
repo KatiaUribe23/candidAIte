@@ -4,6 +4,9 @@ Beyond bias. Towards talent.
 
 **[Open the live CandidAIte demo](https://katiauribe23.github.io/candidAIte/)**
 
+- **[Employer demo](https://katiauribe23.github.io/candidAIte/#employer)** · Publish a detailed opportunity, audit wording, and review applications. [Open People Dashboard](https://katiauribe23.github.io/candidAIte/#people).
+- **[Employee demo](https://katiauribe23.github.io/candidAIte/#journey)** · Open Employee Journey and choose **Try an active employee** to see onboarding. [Open Candidate Desk](https://katiauribe23.github.io/candidAIte/#candidate) to edit a fictional profile and its work preferences.
+
 CandidAIte is a skills-first recruiting concept and classroom prototype. Browse an opportunity feed of fictional job offers and project briefs. Approve an anonymous fictional profile, apply, review the application from the employer side, and follow an accepted offer through onboarding.
 
 - [Release plan and workflow](docs/classroom-plan.md)
