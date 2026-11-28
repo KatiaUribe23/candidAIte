@@ -156,3 +156,284 @@ export function learnedReview(text) {
     return review - relevant > Math.log(2) ? [sentence] : [];
   });
 }
+
+export const roleDetails = {
+  "j1": {
+    "team": "Mechanical Engineering",
+    "engagement": "Full-time",
+    "schedule": "40 hours/week · two studio days",
+    "summary": "Turn design briefs into fixtures that technicians can build, inspect, and service.",
+    "responsibilities": [
+      "Model assemblies and release dimensioned drawings",
+      "Run prototype fit checks with the production team",
+      "Log design changes and present validation results"
+    ],
+    "requirements": [
+      "Show a CAD assembly with tolerances and explain a design trade-off",
+      "Provide a short example of a documented prototype test"
+    ],
+    "preferred": [
+      "Experience with 3D printing or machining",
+      "Familiarity with drawing revision control"
+    ],
+    "benefits": [
+      "Training budget",
+      "Prototype lab access",
+      "Hybrid schedule"
+    ],
+    "interview": [
+      "Portfolio review",
+      "Paid fixture-design exercise",
+      "Conversation with the engineering team"
+    ]
+  },
+  "j2": {
+    "team": "Robotics Validation",
+    "engagement": "Full-time",
+    "schedule": "40 hours/week · daytime lab shifts",
+    "summary": "Build repeatable hardware tests that help the team find failures before assembly.",
+    "responsibilities": [
+      "Wire and test controller inputs",
+      "Write a test script and record measurements",
+      "Reproduce hardware failures and communicate the next diagnostic step"
+    ],
+    "requirements": [
+      "Demonstrate an Arduino or equivalent controller prototype",
+      "Explain how you isolated a test failure"
+    ],
+    "preferred": [
+      "Basic electronics measurement",
+      "Experience reading a schematic"
+    ],
+    "benefits": [
+      "Safety training",
+      "Lab equipment provided",
+      "Mentoring from a test engineer"
+    ],
+    "interview": [
+      "Work sample review",
+      "Paid bench-test exercise",
+      "Team interview"
+    ]
+  },
+  "j3": {
+    "team": "Energy Analytics",
+    "engagement": "Full-time",
+    "schedule": "40 hours/week · four shared hours with Mexico City",
+    "summary": "Make energy-use data understandable for the people operating buildings.",
+    "responsibilities": [
+      "Clean meter datasets and check missing readings",
+      "Build a dashboard that compares usage over time",
+      "Explain a finding and its uncertainties to facilities staff"
+    ],
+    "requirements": [
+      "Show a SQL query with an aggregation or join",
+      "Explain one data quality check and a resulting decision"
+    ],
+    "preferred": [
+      "Time-series analysis",
+      "Experience with a dashboard tool"
+    ],
+    "benefits": [
+      "Home-office allowance",
+      "Flexible schedule",
+      "Learning budget"
+    ],
+    "interview": [
+      "Dashboard or notebook review",
+      "Paid data interpretation task",
+      "Analytics interview"
+    ]
+  },
+  "j4": {
+    "team": "Product Design",
+    "engagement": "Full-time",
+    "schedule": "40 hours/week · two studio days",
+    "summary": "Design inclusive services that are simpler for people to navigate and complete.",
+    "responsibilities": [
+      "Map a user journey and identify friction",
+      "Prototype a flow and test keyboard navigation",
+      "Summarize what changed after user feedback"
+    ],
+    "requirements": [
+      "Show an interactive design and explain its accessibility decisions",
+      "Describe how you gathered or analyzed user feedback"
+    ],
+    "preferred": [
+      "Design system contributions",
+      "Experience with usability testing"
+    ],
+    "benefits": [
+      "Accessibility training",
+      "Design mentorship",
+      "Hybrid schedule"
+    ],
+    "interview": [
+      "Portfolio review",
+      "Paid design critique",
+      "Cross-functional interview"
+    ]
+  },
+  "j5": {
+    "team": "Product Engineering",
+    "engagement": "Full-time",
+    "schedule": "40 hours/week · documented asynchronous work",
+    "summary": "Build browser interfaces that care coordinators can use reliably during busy shifts.",
+    "responsibilities": [
+      "Develop accessible forms and validation states",
+      "Add tests for core scheduling flows",
+      "Review changes with product and document the release"
+    ],
+    "requirements": [
+      "Show a JavaScript project and describe a technical decision",
+      "Demonstrate keyboard interaction and collaborative Git use"
+    ],
+    "preferred": [
+      "Familiarity with frontend testing",
+      "Experience with forms and input validation"
+    ],
+    "benefits": [
+      "Remote equipment allowance",
+      "Flexible hours",
+      "Professional development budget"
+    ],
+    "interview": [
+      "Project review",
+      "Paid frontend exercise",
+      "Engineering interview"
+    ]
+  },
+  "j6": {
+    "team": "Sustainability Research",
+    "engagement": "Part-time",
+    "schedule": "24 hours/week · weekdays on site",
+    "summary": "Help researchers turn program records into clear evidence summaries.",
+    "responsibilities": [
+      "Clean and reconcile spreadsheet records",
+      "Create a visual summary of a program metric",
+      "Document sources, assumptions and limitations"
+    ],
+    "requirements": [
+      "Show a spreadsheet analysis and explain a formula",
+      "Provide a brief written or visual evidence summary"
+    ],
+    "preferred": [
+      "Experience citing source data",
+      "Interest in energy or sustainability reporting"
+    ],
+    "benefits": [
+      "Mentored research time",
+      "Flexible start hours",
+      "Training in data quality"
+    ],
+    "interview": [
+      "Work sample review",
+      "Paid spreadsheet task",
+      "Research team interview"
+    ]
+  },
+  "p1": {
+    "team": "Robotics Validation",
+    "engagement": "Fixed-term project",
+    "schedule": "12–16 hours/week · lab access by appointment",
+    "summary": "Determine whether the current gripper can hold two part sizes without damaging them.",
+    "responsibilities": [
+      "Review drawings and define a grip-test protocol",
+      "Build or revise two prototypes",
+      "Compare test results and flag remaining failure modes"
+    ],
+    "requirements": [
+      "Show a CAD model and explain a prototype test",
+      "Document measurements consistently"
+    ],
+    "preferred": [
+      "Rapid prototyping experience"
+    ],
+    "benefits": [
+      "Prototype materials provided",
+      "Weekly engineering check-in"
+    ],
+    "interview": [
+      "Work sample review",
+      "Scope and lab safety discussion"
+    ]
+  },
+  "p2": {
+    "team": "Energy Analytics",
+    "engagement": "Fixed-term project",
+    "schedule": "10–15 hours/week · weekly remote check-in",
+    "summary": "Give campus facilities staff a reproducible view of energy use and missing readings.",
+    "responsibilities": [
+      "Validate and clean meter data",
+      "Compare daily and weekly usage patterns",
+      "Document the dashboard and metrics"
+    ],
+    "requirements": [
+      "Demonstrate SQL analysis and a clear visualization",
+      "Explain how you handle missing readings"
+    ],
+    "preferred": [
+      "Time-series dashboards"
+    ],
+    "benefits": [
+      "Anonymized sample dataset provided",
+      "Weekly analyst review"
+    ],
+    "interview": [
+      "Portfolio review",
+      "Scope and data discussion"
+    ]
+  },
+  "p3": {
+    "team": "Product Design",
+    "engagement": "Fixed-term project",
+    "schedule": "10–12 hours/week · hybrid research sessions",
+    "summary": "Make the appointment flow easier to complete with a keyboard or screen reader.",
+    "responsibilities": [
+      "Map the existing booking steps",
+      "Prototype one improved booking flow",
+      "Run two accessibility checks and summarize findings"
+    ],
+    "requirements": [
+      "Share a prototype or equivalent work sample",
+      "Explain how you test focus order and clear form labels"
+    ],
+    "preferred": [
+      "Usability research experience"
+    ],
+    "benefits": [
+      "Accessibility checklist and test scripts provided",
+      "Designer mentorship"
+    ],
+    "interview": [
+      "Prototype review",
+      "Scope and accessibility discussion"
+    ]
+  },
+  "p4": {
+    "team": "Product Engineering",
+    "engagement": "Fixed-term project",
+    "schedule": "12–16 hours/week · async remote",
+    "summary": "Help a fictional care team communicate tasks across shifts without sharing patient data.",
+    "responsibilities": [
+      "Design an accessible handoff form",
+      "Implement validation and document expected behavior",
+      "Test one end-to-end scenario with fictional inputs"
+    ],
+    "requirements": [
+      "Show a browser project using JavaScript",
+      "Demonstrate a Git workflow and accessible form behavior"
+    ],
+    "preferred": [
+      "Browser test automation"
+    ],
+    "benefits": [
+      "Fictional testing data provided",
+      "Engineering feedback on the handoff"
+    ],
+    "interview": [
+      "Project review",
+      "Scope and privacy discussion"
+    ]
+  }
+};
