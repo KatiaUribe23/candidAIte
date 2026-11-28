@@ -69,3 +69,9 @@ Codex built the redesign on a separate branch, retaining the prior prototype in 
 **Verification.** Chrome checks passed for job filtering, the company directory, applicant approval, application submission, employer status changes, four wording flags, withdrawal, mobile layout, and local reads of synthetic TXT, PDF, and DOCX fixtures. Six engine assertions covered the two fit scores, identity-field invariance, a modality mismatch, missing job requirements, wording flags, and skill extraction. Live Gemini Nano inference requires a compatible device and was not verified in this session.
 
 **Follow-up on AI availability.** The test browser reported Gemini Nano as unavailable. To make the AI feature usable on an ordinary browser, Codex added a supervised local wording classifier trained on 24 fictional examples. It flagged a held-out example, passed a neutral control, and appeared alongside the four fixed flags in Chrome. The browser workflow and private document checks passed again. The classifier gives advisory flags only and never reads CVs or controls matching.
+
+## November 28, 2026 — Visual redesign for the public demo
+
+Katia requested a more polished interface with an animated gradient, images, and distinct logos for the fictional companies. Codex redesigned the jobs landing and directory, introduced original geometric company marks, and added two generated editorial photographs packaged as WebP. The hero animation runs once and respects the reduced-motion preference.
+
+Chrome checks verified image loading, the four marks, the reduced-motion behavior, mobile layout, and the existing candidate and employer workflow, including private test files and application withdrawal.

@@ -1,1 +1,53 @@
 :root{font:16px/1.55 system-ui,sans-serif;color:#13213c;background:#eff4f9;--navy:#112749;--blue:#164784;--line:#cad8e7;--muted:#4c5f79;--paper:#fff}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid var(--line)}a{color:var(--blue)}.top,main,footer{max-width:1270px;margin:auto;padding:0 2rem}.top{min-height:76px;display:flex;align-items:center;gap:1.8rem;justify-content:space-between}.brand{font-size:1.65rem;font-weight:850;letter-spacing:-.07em;text-decoration:none;color:var(--navy)}.brand span{color:#2772b0}.demo,.tag,.monogram{background:#e3eef9;color:#164478;border-radius:8px;padding:.35rem .65rem;font-weight:650;font-size:.875rem}.monogram{display:inline-grid;place-items:center;width:52px;height:52px;background:var(--navy);color:#fff;font-size:1rem}nav,.tags,.actions,.row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}nav a{padding:.55rem .7rem;text-decoration:none;color:#344c69;border-radius:8px}nav a[aria-current]{background:#e5eef8;color:var(--navy);font-weight:700}main{min-height:76vh;padding-top:2rem;padding-bottom:3rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.15rem,4.5vw,3.8rem);line-height:1.04;letter-spacing:-.06em;margin-bottom:.75rem}h2,h3{line-height:1.2;letter-spacing:-.02em}p{margin-bottom:1rem}.hero{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;align-items:center;background:#132c50;color:white;padding:clamp(1.6rem,4vw,3.5rem);border-radius:18px;margin-bottom:1.5rem}.hero p,.hero .muted{color:#d1e2f3}.hero aside{border:1px solid #7290ae;padding:1.6rem;border-radius:13px;background:#1a385d}.hero .tag{background:#d7eaff;margin-bottom:.85rem;display:inline-block}.page{padding:.6rem 0 1rem}.page p,.muted{color:var(--muted)}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.3rem;min-width:0;overflow-wrap:anywhere}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.1rem;align-items:start}.layout{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,2fr);gap:1.1rem;align-items:start}.stack>*+*{margin-top:1rem}.button,button{font:inherit;font-weight:700;color:#fff;background:var(--blue);border:1px solid var(--blue);padding:.55rem .85rem;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}.secondary{background:#fff;color:var(--blue)}button:disabled{opacity:.6;cursor:default}label{display:block;margin:.7rem 0 .25rem;font-weight:650}input,select,textarea{width:100%;padding:.6rem;font:inherit;border:1px solid #9cacc0;border-radius:8px;color:#14233a;background:#fff}textarea{min-height:100px;resize:vertical}input[type=checkbox]{width:auto}form .actions{margin-top:1rem}.notice{background:#e3eefb;border-left:4px solid #376ea8;padding:.8rem;margin-bottom:1rem}.notice p:last-child,.card p:last-child{margin-bottom:0}.metric{margin-bottom:.7rem}meter{width:100%;height:1rem;display:block}.match{font-weight:750;color:var(--blue)}.actions{margin-top:.8rem}.detail{font-size:.9rem}.table{overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.65rem;vertical-align:top}footer{display:flex;flex-wrap:wrap;gap:1.2rem;padding-block:1.3rem;border-top:1px solid var(--line)}.skip{position:absolute;top:-5rem;background:#fff;padding:1rem}.skip:focus{top:0} :focus-visible{outline:3px solid #b76310;outline-offset:3px}#status:not(:empty){position:fixed;bottom:1rem;right:1rem;background:#132c50;color:white;padding:.8rem 1rem;border-radius:8px;max-width:min(26rem,90vw);z-index:2}@media(max-width:790px){.top{flex-wrap:wrap;padding-block:.8rem;gap:.5rem}.top nav{order:3;width:100%;gap:.3rem}nav a{padding:.32rem}.top,main,footer{padding-inline:1rem}.split,.layout,.hero{grid-template-columns:1fr}.hero aside{padding:1rem}}
+
+/* Brand, typography and surface hierarchy */
+:root{background:#edf2fb;color:#14223d;--navy:#101d41;--blue:#254cbc;--line:#d0dcef;--muted:#52617d;--paper:#fff}
+body{background:radial-gradient(ellipse at 90% 8%,#dbe7ff 0,transparent 43%),linear-gradient(165deg,#f6f8fe,#edf2fb 70%);min-height:100vh}
+header{background:#fbfcff;border-color:#dbe4f3}.brand{font-size:1.8rem}.brand span{color:#2e54cb}
+nav a{font-size:.93rem;font-weight:620}nav a:hover,nav a[aria-current]{background:#e8efff;color:#2649ae}
+.demo{background:#edf1fb;color:#2f4373}.top,main,footer{max-width:1330px}
+.card{border-color:#d4dff0;box-shadow:0 8px 26px #1c37630b;border-radius:17px}
+.card h2{font-size:1.3rem}.page{padding:1rem 0 1.35rem}.page h1{color:var(--navy)}
+.page p{max-width:58ch}.button,button{border-radius:9px}.button:hover,button:not(:disabled):hover{background:#193eaa;color:white}
+.tag{background:#eaf0fc;color:#274774}.tags{gap:.42rem}.tag{font-size:.79rem}.muted{color:#4e607a}
+.job-card{display:flex;flex-direction:column;gap:.75rem;transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+.job-card:hover,.company-card:hover{border-color:#a8bae9;box-shadow:0 14px 30px #20376d19;transform:translateY(-3px)}
+.job-card h2,.job-card p,.job-card .actions{margin:0}.job-card .actions{margin-top:auto;padding-top:.35rem}
+.layout:has(#results){grid-template-columns:minmax(220px,.65fr) minmax(0,2.4fr)}
+#results{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+#jobCount{padding:.32rem 0;margin-bottom:.75rem}
+
+/* The gradient moves behind the copy and stops after one pass. */
+.hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:2rem;gap:2rem;grid-template-columns:1.08fr 1fr;min-height:370px;padding:clamp(1.45rem,3.8vw,3.4rem);border-radius:22px;background:#141e50;box-shadow:0 18px 48px #202f6333}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-23%;background:radial-gradient(ellipse at 68% 13%,#536ade 0,transparent 43%),radial-gradient(ellipse at 78% 85%,#342e8c 0,transparent 48%),linear-gradient(122deg,#101a3e 25%,#14275d 65%,#244590);animation:hero-drift 4.5s ease-in-out 1 both;pointer-events:none}
+@keyframes hero-drift{0%{transform:translate(-5%,-2%) scale(1)}52%{transform:translate(5%,2%) scale(1.1)}100%{transform:translate(0,0) scale(1.06)}}
+.hero-content{position:relative}.hero .hero-kicker{color:#bdceff;font-size:.93rem;font-weight:730;letter-spacing:.025em;margin-bottom:.65rem}
+.hero h1{font-size:clamp(2.55rem,5.2vw,4.85rem);max-width:12ch;color:#fff}.hero h1 em{color:#bfd1ff;font-style:normal}
+.hero p{max-width:43ch;color:#e0e9ff}.hero .actions .button:first-child{background:#fff;color:#1b316c;border-color:#fff}.hero .actions .button:last-child{color:#fff;background:#172957;border-color:#91a6da}
+.hero-media{position:relative;align-self:stretch;min-height:245px;border-radius:16px;overflow:hidden;background:#364879;border:1px solid #8599d6}
+.hero-media img,.directory-intro img{display:block;height:100%;width:100%;object-fit:cover;object-position:center}
+.hero-guide{position:absolute;bottom:1rem;right:1rem;padding:.63rem .85rem;border-radius:9px;background:#101e43;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 3px 18px #131c46aa}
+.hero-guide:hover{text-decoration:underline}
+.directory-intro{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;border-radius:20px;background:#dfe9ff;margin-bottom:1.5rem;min-height:220px}
+.directory-intro>div{padding:clamp(1rem,4vw,2.75rem);align-self:center}.directory-intro img{object-position:center;min-height:200px;max-height:280px}
+.company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.company-card{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
+.company-cover,.company-banner{background:radial-gradient(ellipse at 80% 15%,var(--brand-glow),transparent 65%),linear-gradient(125deg,var(--brand-tint),#f4f7ff)}
+.company-cover{display:flex;align-items:center;padding:1rem 1.3rem;min-height:78px}.company-body{padding:1.25rem;display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:.65rem}
+.company-body h2,.company-body p{margin:0}.company-body .button{margin-top:auto}.company-banner{padding:1.5rem 2rem;border-radius:18px;margin-bottom:1.5rem;border:1px solid var(--line)}
+.company-banner .page{padding-bottom:0}.role-heading{display:flex;align-items:center;gap:1rem}.role-heading .company-mark{flex:none}
+.banner-orbit{--brand-glow:#a5b9ff;--brand-tint:#d9e3ff}.banner-canopy{--brand-glow:#b1e5bc;--brand-tint:#daf3e1}
+.banner-harbor{--brand-glow:#bdb1ff;--brand-tint:#eae4ff}.banner-field{--brand-glow:#ffc0a9;--brand-tint:#ffe9e1}
+
+/* Original geometric marks for fictional employers. */
+.company-mark{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;flex:none;border-radius:12px;color:white;box-shadow:inset 0 0 0 1px #ffffff30}
+.company-mark i,.company-mark i::before,.company-mark i::after{display:block;position:absolute;content:""}
+.mark-orbit{background:#254db6}.mark-orbit i{width:32px;height:16px;border:2px solid;border-radius:50%;transform:rotate(-35deg)}
+.mark-orbit i::after{width:8px;height:8px;border-radius:50%;background:white;left:10px;top:2px}
+.mark-canopy{background:#15654a}.mark-canopy i{height:25px;width:20px;background:white;border-radius:95% 0 95% 0;transform:rotate(-21deg)}
+.mark-canopy i::after{height:17px;width:2px;background:#15654a;left:9px;top:5px;transform:rotate(31deg)}
+.mark-harbor{background:#593a9d}.mark-harbor i{height:25px;width:28px;background:white;clip-path:polygon(0 79%,50% 0,100% 79%,68% 79%,50% 49%,32% 79%,100% 79%,76% 100%,24% 100%)}
+.mark-field{background:#a53e30}.mark-field i{height:27px;width:8px;background:white;border-radius:2px}
+.mark-field i::after{height:8px;width:27px;background:white;border-radius:2px;left:-9px;top:9px}
+@media(max-width:790px){.layout:has(#results),.hero,.directory-intro{grid-template-columns:1fr}.hero{gap:1.15rem}.hero h1{max-width:14ch}.hero-media{height:230px;min-height:0}.directory-intro img{max-height:190px;min-height:0}}
+@media(max-width:550px){.company-grid{grid-template-columns:1fr}.hero h1{font-size:2.65rem}.hero-media{height:185px}.company-banner{padding:1.1rem}.role-heading{align-items:flex-start}.role-heading .company-mark{margin-top:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero::before{animation:none}.card{transition:none}.job-card:hover,.company-card:hover{transform:none}}
