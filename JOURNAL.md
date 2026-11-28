@@ -119,3 +119,7 @@ Chrome checked the featured flyer, six distinct styles, mobile feed sizing, and 
 Katia shared visual references and asked for a more elaborate image. Codex generated original glass-ribbon artwork in the CandidAIte palette, optimized it as WebP, and built a responsive hero around it. The landing search and suggested skills now filter the opportunity board. The featured flyer remains on the landing page in its own section.
 
 Chrome verified that the artwork loads, the two search entry points filter the catalog, the flyer remains reachable, and the desktop and mobile application and community workflows continue to work.
+
+## November 28, 2026 — Social feed, company news and catalog chat
+
+Katia requested a richer social feed and a wider layout based on the presentation’s gradients. Codex added likes with counts, alias-based comments, company news, and a rule-based catalog guide. The desktop feed includes discovery links, a wider post stream, and a news rail. The site background and community header use short gradient animations that respect reduced motion.

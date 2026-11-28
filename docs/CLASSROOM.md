@@ -45,3 +45,7 @@ Community Feed includes company job and project posts plus anonymous participant
 The fit bars pair color with labels. Low fit is below 50%, medium is 50–84%, high is 85–100%, and 100% is marked as a perfect score against the current criteria. The recommendations list jobs and projects separately.
 
 Candidate Desk and Employee Journey show in-app application notifications. Each fictional persona can choose whether to receive status updates or new offers and can mark notifications as read. The feed and notifications are browser-tab simulations.
+
+## Feed interactions and CandidAIte guide
+
+Select **Like** to react or **Comment** to open a post thread. Comments use fictional aliases. **Company news** filters the feed to expandable fictional updates. The chat uses rules to search the demo catalog and link to jobs, projects, communities, and application help. Chat messages, new comments, and reactions stay in the tab.

@@ -397,3 +397,68 @@ footer strong { font-family: Montserrat, Gotham, system-ui, sans-serif; }
   .home-spotlight .featured-flyer { height:auto; }
 }
 @media(prefers-reduced-motion:reduce){.visual-hero::after{animation:none}}
+
+
+/* Social interactions and in-tab catalog guide */
+.social-counts {display:flex;justify-content:space-between;color:var(--muted);margin:0 1.15rem;padding:.5rem 0;font-size:.9rem}
+.feed-thread {padding:.75rem 1.15rem 1.15rem;border-top:1px solid var(--line);background:#f6fafc}
+.feed-thread .group-message + .group-message {margin-top:.5rem}
+.feed-comment-form > div,.guide-panel form > div {display:flex;gap:.5rem}
+.feed-comment-form input,.guide-panel input {min-width:0}
+.news-kind {background:#f8eddb;color:#734813;border:1px solid #e3cdad}
+.news-visual {padding:2rem clamp(1.15rem,5vw,3rem);background:linear-gradient(115deg,#0e263f,#184683 62%,#3e9bd2);color:#fff}
+.news-visual span {display:block;text-transform:uppercase;letter-spacing:.12em;color:#c8eeff;font-size:.85rem;font-weight:700}
+.news-visual strong {display:block;font:800 clamp(1.65rem,4vw,3rem) Montserrat,system-ui,sans-serif}
+.news-detail summary {cursor:pointer;font-weight:700;color:var(--brand-blue)}
+.news-detail p {margin-top:.5rem}
+.guide-widget {position:fixed;right:clamp(.7rem,3vw,1.6rem);bottom:clamp(.65rem,2vw,1.2rem);z-index:5}
+#guideToggle {display:block;margin-left:auto;background:var(--brand-ink);border-color:#3f71a1;box-shadow:0 6px 20px #17375644}
+.guide-panel {position:absolute;right:0;bottom:calc(100% + .5rem);width:min(355px,calc(100vw - 1.4rem));border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden;box-shadow:0 14px 46px #0d162a42}
+.guide-panel header {display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem;background:var(--brand-ink);color:white}
+.guide-panel header span {display:block;font-size:.78rem;color:#c3e7fa}
+.guide-panel header button {padding:.2rem .55rem;font-size:1.25rem}
+#guideConversation {max-height:min(220px,32dvh);overflow:auto;padding:.65rem}
+.guide-message {padding:.5rem .65rem;margin:.3rem 0;background:#eef5fa;border-radius:9px;overflow-wrap:anywhere}
+.guide-message p {margin:0}
+.guide-message.outgoing {background:#184683;color:white;margin-left:1.25rem}
+.guide-links {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.35rem;font-size:.87rem}
+.guide-prompts {display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem .65rem}
+.guide-prompts button {font-size:.81rem;padding:.28rem .5rem;background:#e9f3fa;color:var(--brand-blue);border-color:#c7dcee}
+.guide-panel form {padding:0 .65rem .6rem}
+.guide-panel form small {color:var(--muted)}
+#status:not(:empty) {bottom:4.5rem}
+
+
+/* Presentation-inspired atmosphere and responsive community layout */
+body { position:relative;isolation:isolate;background:#f3f8fa }
+body::before {content:"";position:fixed;z-index:-1;inset:-12%;pointer-events:none;background:radial-gradient(ellipse at 15% 23%,#d2e7f4 0,transparent 46%),radial-gradient(ellipse at 85% 42%,#bce1f162 0,transparent 48%),linear-gradient(135deg,#f8fbf8,#e4f1f6);animation:site-tide 4.6s ease-in-out both}
+@keyframes site-tide {from{transform:translate(-2%,1%) scale(1)}to{transform:translate(2%,-1%) scale(1.08)}}
+.top,main,footer {max-width:1640px}
+main:has(.social-masthead) {max-width:1800px;padding-inline:clamp(.85rem,2.6vw,2.9rem)}
+.social-masthead {position:relative;isolation:isolate;overflow:hidden;max-width:none;margin:0 0 1.2rem;padding:clamp(1.2rem,3.5vw,3.2rem);min-height:215px;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;border:1px solid #4379a6;border-radius:22px;background:#102944;color:#fff;box-shadow:0 15px 32px #163e692c}
+.social-masthead::before {content:"";position:absolute;z-index:-1;inset:-23%;background:radial-gradient(ellipse at 81% 27%,#76c6ef 0%,transparent 41%),radial-gradient(ellipse at 59% 94%,#287eac 0%,transparent 51%),linear-gradient(124deg,#0d162a 10%,#184683 61%,#3e9bd2);animation:community-tide 4.6s ease-in-out both}
+.social-masthead::after {content:"";position:absolute;z-index:-1;width:52%;aspect-ratio:1;right:-9%;top:-98%;border:1px solid #c6edff8c;border-radius:37%;transform:rotate(-27deg);box-shadow:0 0 0 22px #caecff28,0 0 0 46px #caecff17}
+@keyframes community-tide {0%{transform:translate(0,-4%) scale(1)}50%{transform:translate(3%,2%) scale(1.09)}100%{transform:translate(-1%,0) scale(1.02)}}
+.social-masthead .page {padding:0}
+.social-masthead .page h1 {color:#fff;font-size:clamp(2.3rem,5.3vw,5.2rem);margin-bottom:.6rem}
+.social-masthead .page p {color:#eaf7ff;margin:0;max-width:38ch}
+.masthead-actions {display:flex;gap:.5rem;flex-wrap:wrap}
+.masthead-actions button:first-child {background:#fff;color:#183759;border-color:#fff}
+.masthead-actions button.secondary {background:#102b4ea0;color:#fff;border-color:#b2d5eb}
+.social-layout {grid-template-columns:minmax(155px,.53fr) minmax(0,2.25fr) minmax(220px,.91fr);justify-content:stretch;gap:clamp(.75rem,1.45vw,1.45rem)}
+.social-layout .community-rail,.social-layout .community-aside {position:sticky;top:1rem}
+.social-stream .community-post {border-radius:15px}
+.social-stream .social-flyer {width:100%;min-width:0}
+.rail-panel {padding:1rem;background:linear-gradient(155deg,#fff,#e5f0f7)}
+.rail-panel h2,.news-rail h2 {font-size:1.14rem}
+.rail-panel a {display:block;font-weight:670;margin:.45rem 0;text-decoration:none;color:#174677}
+.rail-panel a:hover {text-decoration:underline}
+.rail-panel button {display:block;margin:.4rem 0}
+.news-rail {background:linear-gradient(154deg,#fff,#e1eef6)}
+.rail-story {display:flex;gap:.6rem;padding:.7rem 0;border-top:1px solid var(--line);align-items:center}
+.rail-story .company-mark {width:36px;height:36px;transform:scale(.88)}
+.rail-story p {margin:0;font-size:.88rem;line-height:1.4}
+.rail-story span {color:var(--muted);font-size:.84rem}
+@media(max-width:1050px){.social-layout{grid-template-columns:minmax(0,1.9fr) minmax(190px,.8fr)}.social-layout .community-rail{display:none}}
+@media(max-width:710px){.social-layout{grid-template-columns:minmax(0,1fr)}.social-layout .community-aside{position:static}.social-masthead{min-height:0;flex-direction:column;align-items:flex-start}.social-masthead::after{top:-33%}}
+@media(prefers-reduced-motion:reduce){body::before,.social-masthead::before{animation:none}}
