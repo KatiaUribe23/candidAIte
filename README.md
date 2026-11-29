@@ -4,9 +4,9 @@ Beyond bias. Towards talent.
 
 ## Download the Shark Tank pitch
 
-[Watch or download the showcase](https://katiauribe23.github.io/candidAIte/media/showcase.html?v=shark-tank-20261129) · [Download the MP4](https://katiauribe23.github.io/candidAIte/media/CandidAIte-showcase-HD.mp4?v=shark-tank-20261129) · [Read the timed English pitch](media/CandidAIte-showcase-pitch.md)
+[Watch or download the showcase](https://katiauribe23.github.io/candidAIte/media/showcase.html?v=shark-tank-silent) · [Download the MP4](https://katiauribe23.github.io/candidAIte/media/CandidAIte-showcase-HD.mp4?v=shark-tank-silent) · [Read the timed English pitch](media/CandidAIte-showcase-pitch.md)
 
-The 2:10 video uses the team’s Shark Tank script in English, with live browser footage, synthetic narration, captions, and original instrumental music. It is a 1080p MP4 of approximately 18 MB.
+The 2:10 product showcase is a silent 1080p MP4 of approximately 14.4 MB. The timed English pitch is available separately.
 
 ## Three ways to try CandidAIte
 

@@ -151,3 +151,7 @@ Katia requested a higher-quality showcase with a download. Codex recaptured the 
 ## November 29, 2026 — Shark Tank pitch video replacement
 
 Katia supplied the final English script and asked to replace the published showcase. Codex retimed the browser footage to the seven script sections, added English narration and verbatim captions, adjusted the instrumental bed, and replaced the MP4 and timed script at their existing paths. FFmpeg decoded both streams through the 2:10 closing, and the published file was prepared from the verified export.
+
+## November 29, 2026 — Silent Shark Tank showcase
+
+Re-exported the 2:10 showcase without on-screen subtitles, narration or music. FFmpeg decoded the complete 1080p recording and confirmed that the MP4 contains one video stream.
