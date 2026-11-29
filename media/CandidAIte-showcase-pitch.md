@@ -1,49 +1,37 @@
-# CandidAIte | Showcase pitch
+# CandidAIte — Shark Tank Pitch
 
-Read this over the showcase to narrate it live. The video has an instrumental soundtrack and on-screen labels.
+## 0:00–0:17 · Opening
 
-### 0:00–0:17 · Opening
+Imagine being perfectly qualified for a job, having the skills and experience to succeed, but never getting the opportunity simply because you didn't attend the right university or know the right people.
 
-Imagine being perfectly qualified for a job and never getting a chance because you didn’t attend the right university or know the right people. That’s why we created CandidAIte, an AI-powered recruiting prototype that puts skills first.
+Now imagine a company missing out on a great employee for exactly those reasons.
 
-### 0:17–0:28 · Jobs and projects
+That's the problem we want to solve. We created CandidAIte, an AI-powered recruitment platform that helps companies focus on what truly matters: a candidate's skills, experience, and ability to do the job.
 
-Search by skill and explore company profiles. Every job shows its requirements and benefits. For a fixed-term project, you can see its schedule, stipend, and deliverable.
+## 0:17–0:38 · Opportunities
 
-### 0:28–0:38 · Anonymized screening
+With CandidAIte, companies can share job opportunities and projects, while candidates can explore positions that match their skills and interests. Our goal is to connect the right people with the right opportunities, based on what they can actually bring to the table.
 
-Upload a sample CV and preview what an employer would see. Choose which skills and evidence to approve before sharing a fictional profile.
+## 0:38–0:49 · Compatibility
 
-### 0:38–0:49 · Compatibility
+Our compatibility system makes this process even better by helping both sides understand how well their skills and requirements match. This allows companies to focus on candidates who are genuinely suited for the position.
 
-Three scores show fit from the candidate’s perspective, the employer’s perspective, and both together. You can see which skills matched before you apply.
+## 0:49–1:11 · Community & Collaboration
 
-### 0:49–1:00 · Community feed
+But we believe talent shouldn't be limited to traditional job applications. That's why CandidAIte also offers a space where people can share projects, connect with others, and find new opportunities to collaborate.
 
-Explore flyers and company updates. Save opportunities, react to posts, and leave comments under a demo alias.
+## 1:11–1:32 · Employer Review & Hiring Process
 
-### 1:00–1:11 · Peer communities
+For companies, this means more than just finding applicants. It means having a better chance of discovering qualified people they might otherwise overlook. Our platform also helps employers review job requirements and applications, making it easier to focus on the criteria that actually matter for the role. And most importantly, AI supports the process, but humans always make the final hiring decision.
 
-Anyone can publish a project call or create a community. Join a group to find collaborators and discuss the work.
+## 1:32–1:54 · Employee Journey & Guided Demo
 
-### 1:11–1:22 · Employer review
+And our work doesn't stop once someone gets hired. CandidAIte also helps companies follow the onboarding process and keep track of each new employee's progress. With a guided tour and a bilingual AI assistant, we make the platform easy to explore and use.
 
-Employers can audit a posting and compare anonymous work samples. The audit flags criteria that may have little to do with the role.
+## 1:54–2:10 · Closing
 
-### 1:22–1:32 · Applications and offers
+At CandidAIte, we believe that better hiring starts by recognizing talent beyond someone's background. We're not just creating a recruitment platform; we're building a fairer way for companies to find the people they need.
 
-A person reviews the application and decides whether to send an offer. The candidate can follow status changes and choose which notifications to receive.
+So, sharks, we're inviting you to invest in more than a platform. We're inviting you to invest in potential.
 
-### 1:32–1:43 · Onboarding
-
-Once a fictional offer is accepted, Employee Journey tracks onboarding. The company’s People Dashboard reflects that progress.
-
-### 1:43–1:54 · A guided demo
-
-The mascot guides you through the prototype. Ask the bilingual chatbot to find a project, or use the guided tour to try the full workflow.
-
-### 1:54–2:00 · Closing
-
-CandidAIte. Beyond bias. Towards talent. Give people a chance to show what they can do.
-
-[Try CandidAIte](https://katiauribe23.github.io/candidAIte/)
+CandidAIte. Beyond bias. Towards talent.

@@ -147,3 +147,7 @@ Chrome verified all five PDF downloads and uploads, extracted skills, the placeh
 ## November 28, 2026 — Downloadable HD product showcase
 
 Katia requested a higher-quality showcase with a download. Codex recaptured the live browser interactions with lower capture compression, re-exported the MP4 at 1080p and 30 fps, and verified that it runs for exactly two minutes. The timed English pitch and download links are included in the repository.
+
+## November 29, 2026 — Shark Tank pitch video replacement
+
+Katia supplied the final English script and asked to replace the published showcase. Codex retimed the browser footage to the seven script sections, added English narration and verbatim captions, adjusted the instrumental bed, and replaced the MP4 and timed script at their existing paths. FFmpeg decoded both streams through the 2:10 closing, and the published file was prepared from the verified export.
