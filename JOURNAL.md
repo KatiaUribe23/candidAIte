@@ -155,3 +155,7 @@ Katia supplied the final English script and asked to replace the published showc
 ## November 29, 2026 — Silent Shark Tank showcase
 
 Re-exported the 2:10 showcase without on-screen subtitles, narration or music. FFmpeg decoded the complete 1080p recording and confirmed that the MP4 contains one video stream.
+
+## November 29, 2026 — Technical dossier and repository walkthrough
+
+Added the English technical dossier and a separate walkthrough for teammates and evaluators. The walkthrough maps the source, documentation, assets, sample résumés, media, and branches. The main README highlights the walkthrough and links the dossier. Checked the walkthrough's relative file links against the tracked inventory and inspected the rendered English PDF.

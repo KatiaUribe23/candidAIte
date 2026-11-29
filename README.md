@@ -2,6 +2,9 @@
 
 Beyond bias. Towards talent.
 
+> [!IMPORTANT]
+> **Start here.** The [Repository Walkthrough](docs/repository-walkthrough.md) maps every tracked file, explains the branches, and walks you through the complete prototype.
+
 ## Product showcase
 
 [Watch or download the showcase](https://katiauribe23.github.io/candidAIte/media/showcase.html?v=shark-tank-silent) · [Download the MP4](https://katiauribe23.github.io/candidAIte/media/CandidAIte-showcase-HD.mp4?v=shark-tank-silent)
