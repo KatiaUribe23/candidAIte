@@ -52,6 +52,7 @@ CandidAIte is a skills-first recruiting concept and classroom prototype. Browse 
 
 - [Release plan and workflow](docs/classroom-plan.md)
 - [Classroom guide and startup plan](docs/CLASSROOM.md)
+- [Technical dossier](docs/technical-dossier.md) · Frontend, browser-side application logic, AI, data flows, and deployment.
 - [CV screening policy, evidence, and fairness checks](docs/cv-screening-policy.md)
 - [Project journal](JOURNAL.md)
 
