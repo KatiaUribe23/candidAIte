@@ -5,6 +5,10 @@ Beyond bias. Towards talent.
 > [!IMPORTANT]
 > **Start here.** The [Repository Walkthrough](docs/repository-walkthrough.md) maps every tracked file, explains the branches, and walks you through the complete prototype.
 
+## Pitch - CandidAIte
+
+[Watch Pitch - CandidAIte on Google Drive](https://drive.google.com/file/d/1k8AEJBQLSCMBY9jT1Ltep_M2b33zvbm9/view?usp=sharing)
+
 ## Product showcase
 
 [Watch or download the showcase](https://katiauribe23.github.io/candidAIte/media/showcase.html?v=shark-tank-silent) · [Download the MP4](https://katiauribe23.github.io/candidAIte/media/CandidAIte-showcase-HD.mp4?v=shark-tank-silent)
