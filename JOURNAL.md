@@ -143,3 +143,7 @@ Katia reported trouble with chat and asked to integrate an AI agent. Codex added
 Katia asked for downloadable Harvard-style fictional CVs and a visual explanation of anonymous screening. Codex produced five selectable-text PDFs and a ZIP, linked the files from the README and Candidate Desk, and added a browser-local employer preview. Blurred blocks represent omitted fields. Known sample identifiers and common contact formats are redacted from submitted evidence, and the approved projection is the one used in employer comparison.
 
 Chrome verified all five PDF downloads and uploads, extracted skills, the placeholder display, the approved evidence in employer comparison, and the ZIP download.
+
+## November 28, 2026 — Downloadable HD product showcase
+
+Katia requested a higher-quality showcase with a download. Codex recaptured the live browser interactions with lower capture compression, re-exported the MP4 at 1080p and 30 fps, and verified that it runs for exactly two minutes. The timed English pitch and download links are included in the repository.

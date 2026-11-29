@@ -2,6 +2,12 @@
 
 Beyond bias. Towards talent.
 
+## Download the product showcase
+
+[Watch or download the showcase](https://katiauribe23.github.io/candidAIte/media/showcase.html) · [Download the MP4](https://katiauribe23.github.io/candidAIte/media/CandidAIte-showcase-HD.mp4) · [Read the timed English pitch](media/CandidAIte-showcase-pitch.md)
+
+The two-minute video includes live browser footage, original instrumental music, and English on-screen labels. The MP4 is 1080p at 30 fps and approximately 22.5 MB.
+
 ## Three ways to try CandidAIte
 
 | Version | What it shows | How to use it |
